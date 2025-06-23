@@ -66,11 +66,11 @@
                     <td class="c"><{$data.waiting}></td>
                     <td class="c"><{$booking.$booking_id.content}></td>
                     <td class="c">
-                        <a href="javascript:delete_booking('<{$item.sections.$section_id.item_id}>', '<{$data.booking_date}>', '<{$section_id}>', '<{$booking_id}>', '<{$booking.$booking_id.uid}>');" class="btn btn-sm btn-danger"><i class="fa fa-times" aria-hidden="true"></i> <{$smarty.const._TAD_DEL}></a>
+                        <a href="javascript:delete_booking('<{$item.id}>', '<{$data.booking_date}>', '<{$section_id}>', '<{$booking_id}>', '<{$booking.$booking_id.uid}>');" class="btn btn-sm btn-danger"><i class="fa fa-times" aria-hidden="true"></i> <{$smarty.const._TAD_DEL}></a>
 
-                        <a href="javascript:update_booking_status(<{$booking_id}>,'<{$data.booking_date}>',<{$section_id}>,<{$item.sections.$section_id.item_id}>, 0);" class="btn btn-sm btn-warning"><i class="fa fa-times" aria-hidden="true"></i> <{$smarty.const._MD_TADBOOKING_DENY}></a>
+                        <a href="javascript:update_booking_status(<{$booking_id}>,'<{$data.booking_date}>',<{$section_id}>,<{$item.id}>, 0);" class="btn btn-sm btn-warning"><i class="fa fa-times" aria-hidden="true"></i> <{$smarty.const._MD_TADBOOKING_DENY}></a>
 
-                        <a href="javascript:update_booking_status(<{$booking_id}>,'<{$data.booking_date}>',<{$section_id}>,<{$item.sections.$section_id.item_id}>, 1);" class="btn btn-sm btn-primary"><i class="fa fa-check" aria-hidden="true"></i> <{$smarty.const._MD_TADBOOKING_PASS}></a>
+                        <a href="javascript:update_booking_status(<{$booking_id}>,'<{$data.booking_date}>',<{$section_id}>,<{$item.id}>, 1);" class="btn btn-sm btn-primary"><i class="fa fa-check" aria-hidden="true"></i> <{$smarty.const._MD_TADBOOKING_PASS}></a>
                     </td>
                 </tr>
             <{/foreach}>

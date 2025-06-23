@@ -76,6 +76,7 @@ define("_MD_TADBOOKING_DEL", "Delete "%s"");
 define("_MD_TADBOOKING_EDIT", "Edit "%s"");
 define("_MD_TADBOOKING_ITEM", "item");
 define("_MD_TADBOOKING_APPROVING", "Awaiting review");
+define("_MD_TADBOOKING_WAIT_APPROVING", "%s person under review");
 define("_MD_TADBOOKING_SELECT_OPTION", "Please select booking item:");
 define("_MD_TADBOOKING_PREVIOUS_WEEK", "Previous Week");
 define("_MD_TADBOOKING_NEXT_WEEK", "Next week");

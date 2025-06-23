@@ -59,7 +59,7 @@ class Tools
                         $value[$k] = self::filter($k, $v, $mode);
                     }
                 }
-            } elseif (! isset($filter_arr['pass']) || ! in_array($key, $filter_arr['pass'], true)) {
+            } elseif (!isset($filter_arr['pass']) || !in_array($key, $filter_arr['pass'], true)) {
                 if ($mode == 'edit') {
                     $value = $myts->htmlSpecialChars($value);
                 } else {
@@ -78,7 +78,7 @@ class Tools
         if (is_array($where_arr)) {
             $and_where_arr = '';
             foreach ($where_arr as $col => $value) {
-                $and_where_arr .= ! is_string($col) ? " and {$value}" : " and {$prefix}`{$col}` = '" . $xoopsDB->escape($value) . "'";
+                $and_where_arr .= !is_string($col) ? " and {$value}" : " and {$prefix}`{$col}` = '" . $xoopsDB->escape($value) . "'";
             }
         } else {
             $and_where_arr = $where_arr;
@@ -110,7 +110,7 @@ class Tools
                     $before_items[] = $asc;
                 } elseif ($col === 'after order') {
                     $after_items[] = $asc;
-                } elseif (! is_string($col) or empty($col)) {
+                } elseif (!is_string($col) or empty($col)) {
                     $order_items[] = $asc;
                 } else {
                     $order_items[] = "{$prefix}`{$col}` $asc";
@@ -142,7 +142,7 @@ class Tools
         $link = empty($link) ? $_SERVER['PHP_SELF'] : $link;
         $file = str_replace('\\', '/', $file);
         if ($_SESSION['tad_booking_adm'] || ($other != '' && $_SESSION[$other]) || strpos($_SERVER['PHP_SELF'], '/admin/') !== false) {
-            if (! empty($id) && $_SESSION[$other]) {
+            if (!empty($id) && $_SESSION[$other]) {
                 if (in_array($id, $_SESSION[$other]) || $id == $_SESSION[$other]) {
                     return true;
                 } else {
@@ -160,30 +160,30 @@ class Tools
         global $xoopsUser, $xoopsModuleConfig;
 
         //判斷是否對該模組有管理權限
-        if (! isset($_SESSION['tad_booking_adm'])) {
+        if (!isset($_SESSION['tad_booking_adm'])) {
             $_SESSION['tad_booking_adm'] = isset($xoopsUser) && \is_object($xoopsUser) ? $xoopsUser->isAdmin() : false;
         }
 
-        if (! isset($_SESSION['can_booking'])) {
+        if (!isset($_SESSION['can_booking'])) {
             $_SESSION['can_booking'] = isset($xoopsUser) && \is_object($xoopsUser) ? array_intersect($_SESSION['xoopsUserGroups'], (array) $xoopsModuleConfig['booking_group']) : false;
         }
 
-        if (! isset($_SESSION['now_user'])) {
+        if (!isset($_SESSION['now_user'])) {
             $_SESSION['now_user'] = $user = ($xoopsUser) ? $xoopsUser->toArray() : [];
         }
 
-        if (! isset($_SESSION['can_approve'])) {
+        if (!isset($_SESSION['can_approve'])) {
             $item_approval = Tad_booking_item::get_all(['enable' => 1, 'approval !=""'], [], ['id', 'approval'], [], 'id', 'approval');
             foreach ($item_approval as $item_id => $approval) {
                 $approval_arr = explode(',', $approval);
-                if (in_array($user['uid'], $approval_arr)) {
+                if (in_array($_SESSION['now_user']['uid'], $approval_arr)) {
                     $_SESSION['can_approve'][] = $item_id;
                 }
             }
         }
 
         if ($_SESSION['now_user']) {
-            if (! isset($_SESSION['SchoolCode'])) {
+            if (!isset($_SESSION['SchoolCode'])) {
                 if ($_REQUEST['SchoolCode']) {
                     $_SESSION['SchoolCode'] = Request::getString('SchoolCode');
                 } else {
@@ -197,7 +197,7 @@ class Tools
     public static function delete_booking_icon($item_id = "", $booking_date = "", $section_id = "", $booking_arr = [])
     {
         global $xoopsUser;
-        if (! isset($xoopsUser)) {
+        if (!isset($xoopsUser)) {
             return;
         }
         if (empty($booking_arr)) {
@@ -223,7 +223,7 @@ class Tools
         $sql = "SELECT a.`section_id`, a.`booking_date`, a.`waiting`, a.`status`, b.`id`, b.`uid`, b.`content`, b.`info` FROM `" . $xoopsDB->prefix('tad_booking_data') . "` AS a
         LEFT JOIN `" . $xoopsDB->prefix('tad_booking') . "` AS b ON a.`booking_id` = b.`id`
         WHERE a.`booking_date` BETWEEN '{$start_date}' AND '{$end_date}' ORDER BY a.`waiting`";
-        if (! empty($section_id)) {
+        if (!empty($section_id)) {
             $sql .= " AND a.`section_id` = '{$section_id}'";
         }
         $result = $xoopsDB->query($sql) or Utility::web_error($sql);
@@ -241,7 +241,7 @@ class Tools
             } else {
                 $booking_arr[$booking_date][$section_id][$uid] = $waiting_data;
             }
-            if (! isset($ok_booking[$booking_date][$section_id]) && $status == 1) {
+            if (!isset($ok_booking[$booking_date][$section_id]) && $status == 1) {
                 $ok_booking[$booking_date][$section_id] = $waiting_data;
             }
         }

@@ -76,6 +76,7 @@ define("_MD_TADBOOKING_DEL", "刪除「%s」");
 define("_MD_TADBOOKING_EDIT", "編輯「%s」");
 define("_MD_TADBOOKING_ITEM", "項目");
 define("_MD_TADBOOKING_APPROVING", "待審核");
+define("_MD_TADBOOKING_WAIT_APPROVING", "%s人待審中");
 define("_MD_TADBOOKING_SELECT_OPTION", "請選擇預約項目：");
 define("_MD_TADBOOKING_PREVIOUS_WEEK", "上一週");
 define("_MD_TADBOOKING_NEXT_WEEK", "下一週");

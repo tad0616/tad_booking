@@ -28,8 +28,10 @@ switch ($op) {
 
     default:
         $xoopsTpl->assign('cates', Tad_booking_cate::get_all(['enable' => 1], ['items'], [], ['sort' => 'ASC'], 'id'));
-        if (! empty($item_id)) {
-            $xoopsTpl->assign('item', Tad_booking_item::get(['id' => $item_id], ['sections', 'week_dates']));
+        if (!empty($item_id)) {
+            $item = Tad_booking_item::get(['id' => $item_id], ['sections', 'week_dates']);
+            Utility::test($item, 'item', 'dd');
+            $xoopsTpl->assign('item', $item);
         }
         $Bootstrap3Editable     = new Bootstrap3Editable();
         $Bootstrap3EditableCode = $Bootstrap3Editable->render('.editable', 'ajax.php');

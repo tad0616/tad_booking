@@ -1,3 +1,12 @@
-tad_booking 1.0 (released on 2025-01-17)
+tad_booking 1.0.1-Stable (released 2025-02-21)
  =================================================
- 1. Official release
+ 1. Visitors can also see the pending review information displayed.
+ 2. You can change the reason for booking directly after booking.
+
+tad_booking 1.0.0-Stable (2025-02-21 Release)
+ =================================================
+ 1.Official release
+ 2. Supports jill_booking venue booking transfer.
+ 3. Compatible with all jill_booking functions.
+ 4. Support device or other types of booking.
+ 5.Visitors can't see the name of the person who made the reservation.

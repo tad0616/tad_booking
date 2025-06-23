@@ -1,24 +1,22 @@
 <?php
 namespace XoopsModules\Tad_booking;
 
-use XoopsModules\Tadtools\CategoryHelper;
 use XoopsModules\Tadtools\EasyResponsiveTabs;
 use XoopsModules\Tadtools\FormValidator;
 use XoopsModules\Tadtools\SweetAlert;
 use XoopsModules\Tadtools\Utility;
-use XoopsModules\Tadtools\Ztree;
 use XoopsModules\Tad_booking\Tools;
 
 class Tad_booking_cate
 {
     // 過濾用變數的設定
     public static $filter_arr = [
-        'int'     => ['id', 'sort'], //數字類的欄位
-        'html'    => [],             //含網頁語法的欄位（所見即所得的內容）
-        'text'    => [],             //純大量文字欄位
-        'json'    => [],             //內容為 json 格式的欄位
-        'pass'    => [],             //不予過濾的欄位
-        'explode' => [],             //用分號隔開的欄位
+        'int' => ['id', 'sort'], //數字類的欄位
+        'html' => [], //含網頁語法的欄位（所見即所得的內容）
+        'text' => [], //純大量文字欄位
+        'json' => [], //內容為 json 格式的欄位
+        'pass' => [], //不予過濾的欄位
+        'explode' => [], //用分號隔開的欄位
     ];
 
     //列出所有 tad_booking_cate 資料
@@ -103,7 +101,7 @@ class Tad_booking_cate
                 $cate_where_arr[]          = 'approval!=""';
                 $cate_where_arr[]          = "`start` <= '$today'";
                 $cate_where_arr[]          = "(`end` >= '$today' OR `end` = '0000-00-00')";
-                if ($_SESSION['can_approve'] && ! $_SESSION['tad_booking_adm']) {
+                if ($_SESSION['can_approve'] && !$_SESSION['tad_booking_adm']) {
                     $cate_where_arr[] = 'id IN(' . implode(',', $_SESSION['can_approve']) . ')';
                 }
                 $data['items'] = Tad_booking_item::get_all($cate_where_arr, [], ['id', 'title', 'approval', 'info'], ['sort' => 'ASC'], 'id');
@@ -202,7 +200,7 @@ class Tad_booking_cate
         Tools::chk_is_adm('', '', __FILE__, __LINE__);
 
         //抓取預設值
-        $tad_booking_cate = (! empty($id)) ? self::get(['id' => $id]) : [];
+        $tad_booking_cate = (!empty($id)) ? self::get(['id' => $id]) : [];
 
         //預設值設定
 
@@ -220,7 +218,7 @@ class Tad_booking_cate
             $xoopsTpl->assign($key, $value);
         }
 
-        $op = (! empty($id)) ? "tad_booking_cate_update" : "tad_booking_cate_store";
+        $op = (!empty($id)) ? "tad_booking_cate_update" : "tad_booking_cate_store";
         $xoopsTpl->assign('next_op', $op);
 
         //套用formValidator驗證機制
@@ -272,7 +270,7 @@ class Tad_booking_cate
 
         $and = Tools::get_and_where($where_arr);
 
-        if (! empty($data_arr)) {
+        if (!empty($data_arr)) {
             $col_arr = [];
 
             foreach ($data_arr as $key => $value) {
@@ -331,115 +329,4 @@ class Tad_booking_cate
         return ++$sort;
     }
 
-    //列出所有tad_booking_cate資料
-    public static function list_tree($def_id = "")
-    {
-        global $xoopsDB, $xoopsTpl;
-
-        $sql        = "select count(*),id from " . $xoopsDB->prefix("tad_booking") . " group by id";
-        $result     = $xoopsDB->query($sql) or Utility::web_error($sql);
-        $cate_count = [];
-        while (list($count, $id) = $xoopsDB->fetchRow($result)) {
-            $cate_count[$id] = $count;
-        }
-
-        $categoryHelper = new CategoryHelper('tad_booking_cate', 'id', 'tad_booking_cate_parent_sn', 'title');
-        $path           = $categoryHelper->getCategoryPath($def_id);
-        $path_arr       = array_keys($path);
-        $data[]         = "{ id:0, pId:0, name:'All', url:'main.php', target:'_self', open:true}";
-
-        $sql    = "select id, tad_booking_cate_parent_sn, title from " . $xoopsDB->prefix("tad_booking_cate") . " ORDER BY sort";
-        $result = $xoopsDB->query($sql) or Utility::web_error($sql);
-        while (list($id, $tad_booking_cate_parent_sn, $title) = $xoopsDB->fetchRow($result)) {
-            $font_style      = $def_id == $id ? ", font:{'background-color':'yellow', 'color':'black'}" : '';
-            $open            = in_array($id, $path_arr) ? 'true' : 'false';
-            $display_counter = empty($cate_count[$id]) ? "" : " ({$cate_count[$id]})";
-            $data[]          = "{ id:{$id}, pId:{$tad_booking_cate_parent_sn}, name:'{$title}{$display_counter}', url:'main.php?id={$id}', open: {$open} ,target:'_self' {$font_style}}";
-        }
-
-        $json = implode(",\n", $data);
-
-        $ztree      = new Ztree("cate_tree", $json, "tad_booking_cate_save_drag.php", "tad_booking_cate_save_sort.php", "tad_booking_cate_parent_sn", "id");
-        $ztree_code = $ztree->render();
-        $xoopsTpl->assign('ztree_code', $ztree_code);
-        $xoopsTpl->assign('cate_count', $cate_count);
-
-        return $data;
-    }
-
-    //取得分類下的文件數
-    public static function get_count()
-    {
-        global $xoopsDB;
-        $sql       = "select `id`, count(*) from `" . $xoopsDB->prefix("tad_booking") . "` group by `id`";
-        $result    = $xoopsDB->query($sql) or Utility::web_error($sql);
-        $count_arr = [];
-        while (list($id, $count) = $xoopsDB->fetchRow($result)) {
-            $count_arr[$id] = $count;
-        }
-        return $count_arr;
-    }
-
-    //取得所有tad_booking_cate分類選單的選項（模式 = edit or show,目前分類編號,目前分類的所屬編號）
-    public static function get_options($page = '', $mode = 'edit', $default_id = "0", $default_tad_booking_cate_parent_sn = "0", $unselect_level = "", $start_search_sn = "0", $level = 0)
-    {
-        global $xoopsDB, $xoopsModule;
-
-        $post_cate_arr = chk_cate_power('tad_booking_post');
-
-        // $mod_id             = $xoopsModule->mid();
-        // $moduleperm_handler = xoops_gethandler('groupperm');
-        $count = self::get_count();
-
-        $sql    = "select `id`, `title` from `" . $xoopsDB->prefix("tad_booking_cate") . "` where `tad_booking_cate_parent_sn` = '{$start_search_sn}' ORDER BY `sort`";
-        $result = $xoopsDB->query($sql) or Utility::web_error($sql);
-
-        $prefix = str_repeat("&nbsp;&nbsp;", $level);
-        $level++;
-
-        $unselect = explode(",", $unselect_level);
-
-        $main = "";
-        while (list($id, $title) = $xoopsDB->fetchRow($result)) {
-
-            if (! $_SESSION['tad_booking_adm'] and ! in_array($id, $post_cate_arr)) {
-                continue;
-            }
-
-            if ($mode == "edit") {
-                $selected = ($id == $default_tad_booking_cate_parent_sn) ? "selected=selected" : "";
-                $selected .= ($id == $default_id) ? "disabled=disabled" : "";
-                $selected .= (in_array($level, $unselect)) ? "disabled=disabled" : "";
-            } else {
-                if (is_array($default_id)) {
-                    $selected = in_array($id, $default_id) ? "selected=selected" : "";
-                } else {
-                    $selected = ($id == $default_id) ? "selected=selected" : "";
-                }
-                $selected .= (in_array($level, $unselect)) ? "disabled=disabled" : "";
-            }
-            if ($page == "none" or empty($count[$id])) {
-                $counter = "";
-            } else {
-                $counter = " (" . $count[$id] . ") ";
-            }
-            $main .= "<option value=$id $selected>{$prefix}{$title}{$counter}</option>";
-            $main .= self::get_options($page, $mode, $default_id, $default_tad_booking_cate_parent_sn, $unselect_level, $id, $level);
-        }
-
-        return $main;
-    }
-
-    //更新排序
-    function update_tad_booking_cate_sort()
-    {
-        global $xoopsDB;
-        $sort = 1;
-        foreach ($_POST['tr'] as $id) {
-            $sql = "UPDATE `" . $xoopsDB->prefix("tad_booking_cate") . "` SET `sort`='{$sort}' WHERE `id`='{$id}'";
-            $xoopsDB->queryF($sql) or die(_TAD_SORT_FAIL . " (" . date("Y-m-d H:i:s") . ")");
-            $sort++;
-        }
-        return _TAD_SORTED . " (" . date("Y-m-d H:i:s") . ")";
-    }
 }

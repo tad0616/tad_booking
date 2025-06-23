@@ -3,6 +3,7 @@
       $.post('ajax.php', {op: 'single_insert_booking', section_id: section_id, booking_date: booking_date, item_id: item_id, week: wk ,end_date_ts: <{$end_date_ts}>},
       function(data) {
         $('#submit'+section_id+'_'+wk).html(data).css('color','#000000');
+        $(".editable").editable({ url: "ajax.php" });
       });
     }
 </script>
@@ -76,6 +77,7 @@
                                         <{$ok_booking.content|default:<{$smarty.const._MD_TADBOOKING_UNFILLED}>}>
                                     <{/if}>
                                 </div>
+
                             <{elseif $smarty.session.now_user.uid}>
                                 <{assign var='my_uid' value=$smarty.session.now_user.uid}>
                                 <{assign var='my_booking' value=$item.booking_arr.$date.$section_id.$my_uid}>
@@ -94,20 +96,29 @@
                                     <div style="font-size:0.9rem">
                                         <a href="#" class="editable" data-name="content" data-type="text" data-pk="<{$my_booking.booking_id}>" data-params="{op: 'tad_booking_update_content'}"><{$my_booking.content|default:<{$smarty.const._MD_TADBOOKING_UNFILLED}>}></a>
                                     </div>
+
                                 <{else}>
                                     <button type="button" class="btn btn-info <{if $end_date_ts < $date|strtotime && !$smarty.session.tad_booking_adm}>disabled<{/if}>"  onclick="single_insert_booking('<{$w}>' , '<{$section.id}>','<{$date}>','<{$item.id}>')"><i class="fa fa-pencil"></i></button>
                                     <{foreach from=$item.booking_arr.$date.$section_id key=uid item=booking}>
                                         <div class="status-0"><{$booking.waiting}>-<{$booking.info.name}> (<{if $booking.status}><{$smarty.const._MD_TADBOOKING_PASS}><{else}><{$smarty.const._MD_TADBOOKING_APPROVING}><{/if}>)</div>
                                     <{/foreach}>
+
                                 <{/if}>
+                            <{elseif isset($item.booking_arr.$date.$section_id)}>
+                                <{assign var='wait_count' value=$item.booking_arr.$date.$section_id|@count}>
+                                <div style="color: gray;"><i class="fa-regular fa-hourglass-half"></i> <{$smarty.const._MD_TADBOOKING_WAIT_APPROVING|sprintf:$wait_count}></div>
                             <{/if}>
+
                         <{else}>
                             <{if $ok_booking && $ok_booking.status == 1}>
                                 <div style="color: gray;"><{if $xoops_isuser}><{$ok_booking.info.name}><{else}><{$smarty.const._MD_TADBOOKING_BOOKED}><{/if}></div>
+                            <{elseif isset($item.booking_arr.$date.$section_id)}>
+                                <div style="color: gray;"><{$smarty.const._MD_TADBOOKING_APPROVING}></div>
                             <{else}>
                                 <i class="fa fa-times" aria-hidden="true"></i>
                             <{/if}>
                         <{/if}>
+
                     </div>
                 </li>
             <{/foreach}>

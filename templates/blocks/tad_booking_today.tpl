@@ -31,12 +31,34 @@
                                     <{if $block.w|in_array:$section.week_arr}>
                                         <{if $block.booking_data_arr.$section_id}>
                                             <{foreach from=$block.booking_data_arr.$section_id key=waiting item=booking_data}>
-                                                <div>
-                                                    <{if $xoops_isuser}><{$booking_data.who.info.name}><{else}><{$smarty.const._MB_TADBOOKING_BOOKED}><{/if}>
+                                                <div class="status<{$booking_data.status}>">
+                                                    <{if $xoops_isuser}>
+                                                        <{if $booking_data.status==1}>
+                                                            <i class="fa-solid fa-circle-check"></i>
+                                                        <{else}>
+                                                            <i class="fa-regular fa-hourglass-half"></i>
+                                                        <{/if}>
+                                                        <{$booking_data.who.info.name}>
+                                                        <{if $booking_data.status==0}>
+                                                            <span style="color: #ad8b93;"><{$smarty.const._MB_TADBOOKING_APPROVING}></span>
+                                                        <{/if}>
+                                                    <{else}>
+                                                        <{if $booking_data.status==1}>
+                                                            <i class="fa-solid fa-circle-check"></i>
+                                                            <{$smarty.const._MB_TADBOOKING_BOOKED}>
+                                                        <{else}>
+                                                            <span style="color: #ad8b93;">
+                                                                <i class="fa-regular fa-hourglass-half"></i>
+                                                                <{$smarty.const._MB_TADBOOKING_APPROVING}>
+                                                            </span>
+                                                        <{/if}>
+                                                    <{/if}>
                                                 </div>
                                             <{/foreach}>
                                         <{else}>
-                                        <span style="color: #8ba2ad;"><{$smarty.const._MB_TADBOOKING_NO}></span>
+                                            <span style="color: #8ba2ad;">
+                                                <i class="fa-thin fa-circle-check"></i><{$smarty.const._MB_TADBOOKING_NO}>
+                                            </span>
                                         <{/if}>
                                     <{else}>
                                         <span class="text-danger">

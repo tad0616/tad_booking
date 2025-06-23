@@ -67,7 +67,7 @@ switch ($op) {
 
     default:
         $xoopsTpl->assign('cates', Tad_booking_cate::get_all(['enable' => 1], ['approval_items'], [], ['sort' => 'ASC'], 'id'));
-        if (! empty($item_id)) {
+        if (!empty($item_id)) {
             $booking_data   = $booking   = [];
             $item           = Tad_booking_item::get(['id' => $item_id], ['sections']);
             $booking_data   = Tad_booking_data::get_all(['item_id' => $item_id, 'approver' => 0, 'pass_date' => '0000-00-00', '`status`!=1'], ['week'], [], ['booking_date' => 'ASC', 'section_id' => 'ASC', 'waiting' => 'ASC']);
@@ -156,6 +156,10 @@ function batch_delete_booking($batch_booking_arr)
 // 審核通過
 function batch_update_booking_status($batch_booking_arr, $status)
 {
+    if (!isset($_SESSION['can_approve'])) {
+        redirect_header($_SERVER['PHP_SELF'], 3, _MD_TADBOOKING_CANT_REVIEW);
+    }
+
     foreach ($batch_booking_arr as $item_id => $item_booking) {
         if (in_array($item_id, $_SESSION['can_approve']) || $_SESSION['tad_booking_adm']) {
             $item = Tad_booking_item::get(['id' => $item_id]);

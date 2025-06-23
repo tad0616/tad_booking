@@ -99,8 +99,9 @@ function update_booking_status($item_id, $booking_date, $booking_id, $section_id
 
 function single_insert_booking($booking_date, $section_id, $week, $item_id, $end_date_ts)
 {
+    // die('抱歉，測試中');
     if ($end_date_ts < strtotime($booking_date) && !$_SESSION['tad_booking_adm']) {
-        redirect_header($_SERVER['PHP_SELF'], 3, _MD_TADBOOKING_NON_RESERVABLE_DATE);
+        die(_MD_TADBOOKING_NON_RESERVABLE_DATE);
     }
     $booking_id = Tad_booking::store(['start_date' => $booking_date, 'end_date' => $booking_date, 'content' => _MD_TADBOOKING_PERSONAL_BOOKING]);
 
