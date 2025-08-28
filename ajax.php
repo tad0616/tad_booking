@@ -30,7 +30,7 @@ $uid          = Request::getInt('uid');
 $status       = Request::getInt('status');
 $end_date_ts  = Request::getInt('end_date_ts');
 
-if ($_SESSION['can_booking'] || $_SESSION['can_approve'] || $_SESSION['tad_booking_adm']) {
+if (Tools::can_booking() || Tools::can_approve() || $_SESSION['tad_booking_adm']) {
     switch ($op) {
 
         case "single_insert_booking":
@@ -77,7 +77,7 @@ function update_booking_status($item_id, $booking_date, $booking_id, $section_id
     $item    = Tad_booking_item::get(['id' => $item_id]);
     $section = Tad_booking_section::get(['id' => $section_id]);
     $booking = Tad_booking::get(['id' => $booking_id]);
-    if (in_array($item_id, $_SESSION['can_approve']) || $_SESSION['tad_booking_adm']) {
+    if (in_array($item_id, Tools::can_approve()) || $_SESSION['tad_booking_adm']) {
         Tad_booking_data::update(['booking_id' => $booking_id, 'booking_date' => $booking_date, 'section_id' => $section_id], ['status' => $status, 'approver' => $_SESSION['now_user']['uid'], 'pass_date' => date('Y-m-d')]);
 
         $status_text  = $status ? _MD_TADBOOKING_APPROVE . _MD_TADBOOKING_PASS : _MD_TADBOOKING_APPROVE . _MD_TADBOOKING_DENY;

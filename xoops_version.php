@@ -4,7 +4,7 @@ $modversion = [];
 
 //---模組基本資訊---//
 $modversion['name']        = _MI_TADBOOKING_NAME;
-$modversion['version']     = $_SESSION['xoops_version'] >= 20511 ? '1.0.1-Stable' : '1.01';
+$modversion['version']     = $_SESSION['xoops_version'] >= 20511 ? '1.1.0-Stable' : '1.1';
 $modversion['description'] = _MI_TADBOOKING_DESC;
 $modversion['author']      = _MI_TADBOOKING_AUTHOR;
 $modversion['credits']     = _MI_TADBOOKING_CREDITS;
@@ -14,7 +14,7 @@ $modversion['image']       = "images/logo.png";
 $modversion['dirname']     = basename(__DIR__);
 
 //---模組狀態資訊---//
-$modversion['release_date']        = '2025-05-01';
+$modversion['release_date']        = '2025-08-27';
 $modversion['module_website_url']  = 'https://www.tad0616.net';
 $modversion['module_website_name'] = _MI_TADBOOKING_AUTHOR_WEB;
 $modversion['module_status']       = 'release';
@@ -73,7 +73,7 @@ $modversion['blocks'] = [
         'show_func' => 'tad_booking_today',
         'template' => 'tad_booking_today.tpl',
         'edit_func' => 'tad_booking_today_edit',
-        'options' => 'default|0.8',
+        'options' => 'default|0.8||#FFFFFF|#ececec|#74af52|#74af52',
     ],
     [
         'file' => 'tad_booking_week.php',
@@ -82,7 +82,7 @@ $modversion['blocks'] = [
         'show_func' => 'tad_booking_week',
         'template' => 'tad_booking_week.tpl',
         'edit_func' => 'tad_booking_week_edit',
-        'options' => 'default|0.8',
+        'options' => 'default|0.8||#FFFFFF|#ececec|#5991e5|#5991e5',
     ],
 ];
 

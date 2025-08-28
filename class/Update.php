@@ -1,14 +1,48 @@
 <?php
 namespace XoopsModules\Tad_booking;
 
-
-
 /**
  * Class Update
  */
 class Update
 {
+    public static function add_files_center_index()
+    {
+        global $xoopsDB;
 
+        $table = $xoopsDB->prefix('tad_booking_files_center');
+
+        // 1. 檢查欄位長度
+        $sql = "SELECT CHARACTER_MAXIMUM_LENGTH
+            FROM INFORMATION_SCHEMA.COLUMNS
+            WHERE TABLE_SCHEMA = DATABASE()
+            AND TABLE_NAME = '{$table}'
+            AND COLUMN_NAME = 'col_name'";
+        $result       = $xoopsDB->queryF($sql);
+        list($length) = $xoopsDB->fetchRow($result);
+
+        if ($length > 100) {
+            $alter = "ALTER TABLE `{$table}`
+                CHANGE `col_name` `col_name` VARCHAR(100)
+                NOT NULL DEFAULT ''
+                COMMENT '欄位名稱' AFTER `files_sn`";
+            if (!$xoopsDB->queryF($alter)) {
+                return false;
+            }
+        }
+
+        // 2. 檢查索引是否存在
+        $sql    = "SHOW INDEX FROM `{$table}` WHERE Key_name = 'col_name_col_sn'";
+        $result = $xoopsDB->queryF($sql);
+        if ($xoopsDB->getRowsNum($result) == 0) {
+            $alter = "ALTER TABLE `{$table}`
+                ADD INDEX `col_name_col_sn` (`col_name`, `col_sn`)";
+            if (!$xoopsDB->queryF($alter)) {
+                return false;
+            }
+        }
+        return true;
+    }
     /*
 public static function chk_1()
 {

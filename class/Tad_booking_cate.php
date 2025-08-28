@@ -101,7 +101,7 @@ class Tad_booking_cate
                 $cate_where_arr[]          = 'approval!=""';
                 $cate_where_arr[]          = "`start` <= '$today'";
                 $cate_where_arr[]          = "(`end` >= '$today' OR `end` = '0000-00-00')";
-                if ($_SESSION['can_approve'] && !$_SESSION['tad_booking_adm']) {
+                if (Tools::can_approve() && !$_SESSION['tad_booking_adm']) {
                     $cate_where_arr[] = 'id IN(' . implode(',', $_SESSION['can_approve']) . ')';
                 }
                 $data['items'] = Tad_booking_item::get_all($cate_where_arr, [], ['id', 'title', 'approval', 'info'], ['sort' => 'ASC'], 'id');

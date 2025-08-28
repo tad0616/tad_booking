@@ -1,3 +1,14 @@
+tad_booking 1.1-Stable (released 2025-08-27)
+ =================================================
+ 1. Remove unnecessary object methods
+ 2. Fixed the problem that the block label type cannot be displayed correctly.
+ 3. Make it impossible for visitors to see the name of the person who made the reservation.
+ 4. Add display category setting to the block, you can specify to display only a certain type of appointment items.
+ 5. Add tab color setting to the block.
+*** Translated with www.DeepL.com/Translator (free version) ***
+
+
+
 tad_booking 1.0.1-Stable (released 2025-02-21)
  =================================================
  1. Visitors can also see the pending review information displayed.

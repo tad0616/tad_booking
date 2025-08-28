@@ -65,16 +65,16 @@
                                 <{if $item.booking_arr.$date.$section_id|@count > 1}>
                                     <i class="fa fa-list" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="<{$smarty.const._MD_TADBOOKING_BOOKING_LIST}><ol>
                                         <{foreach from=$item.booking_arr.$date.$section_id item=booking name=bookings}>
-                                            <li><{$booking.info.name}> <{if $booking.status}><i class='fa-solid fa-circle-check text-success'></i><{else}><i class='fa-solid fa-circle-xmark text-danger'></i><{/if}> <{$booking.content}></li>
+                                            <li><{if $xoops_isuser}><{$booking.info.name}><{else}>xxx<{/if}> <{if $booking.status}><i class='fa-solid fa-circle-check text-success'></i><{else}><i class='fa-solid fa-circle-xmark text-danger'></i><{/if}> <{$booking.content}></li>
                                         <{/foreach}>
                                     </ol>"></i>
                                 <{/if}>
 
                                 <div style="font-size:0.9rem">
                                     <{if $ok_booking.uid == $smarty.session.now_user.uid}>
-                                        <a href="#" class="editable" data-name="content" data-type="text" data-pk="<{$ok_booking.booking_id}>" data-params="{op: 'tad_booking_update_content'}"><{$ok_booking.content|default:<{$smarty.const._MD_TADBOOKING_UNFILLED}>}></a>
+                                        <a href="#" class="editable" data-name="content" data-type="text" data-pk="<{$ok_booking.booking_id}>" data-params="{op: 'tad_booking_update_content'}"><{$ok_booking.content|default:$smarty.const._MD_TADBOOKING_UNFILLED}></a>
                                     <{else}>
-                                        <{$ok_booking.content|default:<{$smarty.const._MD_TADBOOKING_UNFILLED}>}>
+                                        <{$ok_booking.content|default:$smarty.const._MD_TADBOOKING_UNFILLED}>
                                     <{/if}>
                                 </div>
 
@@ -88,13 +88,13 @@
                                     <{if $item.booking_arr.$date.$section_id|@count > 1}>
                                         <i class="fa fa-list" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="<{$smarty.const._MD_TADBOOKING_BOOKING_LIST}><ol>
                                             <{foreach from=$item.booking_arr.$date.$section_id item=booking name=bookings}>
-                                                <li><{$booking.info.name}> <{if $booking.status}><i class='fa-solid fa-circle-check text-success'></i><{else}><i class='fa-solid fa-circle-xmark text-danger'></i><{/if}> <{$booking.content}></li>
+                                                <li><{if $xoops_isuser}><{$booking.info.name}><{else}>xxx<{/if}> <{if $booking.status}><i class='fa-solid fa-circle-check text-success'></i><{else}><i class='fa-solid fa-circle-xmark text-danger'></i><{/if}> <{$booking.content}></li>
                                             <{/foreach}>
                                         </ol>"></i>
                                     <{/if}>
 
                                     <div style="font-size:0.9rem">
-                                        <a href="#" class="editable" data-name="content" data-type="text" data-pk="<{$my_booking.booking_id}>" data-params="{op: 'tad_booking_update_content'}"><{$my_booking.content|default:<{$smarty.const._MD_TADBOOKING_UNFILLED}>}></a>
+                                        <a href="#" class="editable" data-name="content" data-type="text" data-pk="<{$my_booking.booking_id}>" data-params="{op: 'tad_booking_update_content'}"><{$my_booking.content|default:$smarty.const._MD_TADBOOKING_UNFILLED}></a>
                                     </div>
 
                                 <{else}>

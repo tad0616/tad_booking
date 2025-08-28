@@ -116,7 +116,7 @@ require_once XOOPS_ROOT_PATH . '/footer.php';
 function batch_delete_booking($batch_booking_arr)
 {
     foreach ($batch_booking_arr as $item_id => $item_booking) {
-        if (in_array($item_id, $_SESSION['can_approve']) || $_SESSION['tad_booking_adm']) {
+        if (in_array($item_id, Tools::can_approve()) || $_SESSION['tad_booking_adm']) {
             $booking_id_arr = array_unique(array_merge(...array_map('array_keys', $item_booking)));
             if ($booking_id_arr) {
                 $all_booking = Tad_booking::get_all(['`id` IN(' . implode(',', $booking_id_arr) . ')'], [], [], [], 'id');
@@ -156,12 +156,12 @@ function batch_delete_booking($batch_booking_arr)
 // 審核通過
 function batch_update_booking_status($batch_booking_arr, $status)
 {
-    if (!isset($_SESSION['can_approve'])) {
+    if (!Tools::can_approve()) {
         redirect_header($_SERVER['PHP_SELF'], 3, _MD_TADBOOKING_CANT_REVIEW);
     }
 
     foreach ($batch_booking_arr as $item_id => $item_booking) {
-        if (in_array($item_id, $_SESSION['can_approve']) || $_SESSION['tad_booking_adm']) {
+        if (in_array($item_id, Tools::can_approve()) || $_SESSION['tad_booking_adm']) {
             $item = Tad_booking_item::get(['id' => $item_id]);
             // 提取所有 section_id
             $section_id_arr = array_keys($item_booking);

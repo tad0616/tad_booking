@@ -1,6 +1,7 @@
 <?php
 
 use XoopsModules\Tadtools\EasyResponsiveTabs;
+use XoopsModules\Tadtools\MColorPicker;
 use XoopsModules\Tadtools\Utility;
 
 if (!class_exists('XoopsModules\Tadtools\Utility')) {
@@ -17,19 +18,38 @@ if (!class_exists('XoopsModules\Tad_booking\Tad_booking_cate')) {
 //區塊主函式 (tad_booking_week)
 function tad_booking_week($options)
 {
-    if (!isset($_SESSION['tad_booking_cate_arr'])) {
-        $_SESSION['tad_booking_cate_arr'] = $block['cate_arr'] = Tad_booking_cate::get_all(['enable' => 1], ['items_sections'], ['title', 'id'], ['sort' => 'ASC'], 'id');
+
+    $options[3] = $options[3] ? $options[3] : '#FFFFFF';
+    $options[4] = $options[4] ? $options[4] : '#ececec';
+    $options[5] = $options[5] ? $options[5] : '#5991e5';
+    $options[6] = $options[6] ? $options[6] : '#5991e5';
+    if (!empty($options[2])) {
+        $block['only_one'] = true;
+        if (!isset($_SESSION['tad_booking_cate'])) {
+            $_SESSION['tad_booking_cate'] = $block['cate_arr'] = Tad_booking_cate::get_all(['enable' => 1, 'id' => $options[2]], ['items_sections'], ['title', 'id'], [], 'id');
+        } else {
+            $block['cate_arr'] = $_SESSION['tad_booking_cate'];
+        }
     } else {
-        $block['cate_arr'] = $_SESSION['tad_booking_cate_arr'];
+        $block['only_one'] = false;
+        if (!isset($_SESSION['tad_booking_cate_arr'])) {
+            $_SESSION['tad_booking_cate_arr'] = $block['cate_arr'] = Tad_booking_cate::get_all(['enable' => 1], ['items_sections'], ['title', 'id'], ['sort' => 'ASC'], 'id');
+        } else {
+            $block['cate_arr'] = $_SESSION['tad_booking_cate_arr'];
+        }
     }
+
     $block['type'] = $options[0] ? $options[0] : 'default';
-    // unset($_SESSION['tad_booking_cate_arr']);
+
     $randStr         = Utility::randStr(3);
-    $responsive_tabs = new EasyResponsiveTabs("#bTab-{$randStr}", $options[0]);
+    $responsive_tabs = new EasyResponsiveTabs("#bTab-{$randStr}", 'default', $options[3], $options[4], $options[5], $options[6]);
     $responsive_tabs->render("item_tab_parent");
-    foreach ($block['cate_arr'] as $cate_id => $cate) {
-        $item_tab_child = new EasyResponsiveTabs("#iTab{$cate_id}", 'accordion');
-        $item_tab_child->render("item_tab_child");
+
+    if (!empty($block['cate_arr'])) {
+        foreach ($block['cate_arr'] as $cate_id => $cate) {
+            $item_tab_child = new EasyResponsiveTabs("#iTab{$cate_id}", $options[0], $options[3], $options[4], $options[5], $options[6]);
+            $item_tab_child->render("item_tab_child");
+        }
     }
 
     $block['today']     = date('Y-m-d');
@@ -47,13 +67,26 @@ function tad_booking_week($options)
 //區塊編輯函式 (tad_booking_week_edit)
 function tad_booking_week_edit($options)
 {
-    //$options[0] : "選單呈現類型"預設值
-    $selected_0_0 = ($options[0] == _MB_TADBOOKING_ACCORDION) ? 'selected' : '';
-    $selected_0_1 = ($options[0] == _MB_TADBOOKING_DEFAULT) ? 'selected' : '';
-    $selected_0_2 = ($options[0] == _MB_TADBOOKING_VERTICAL) ? 'selected' : '';
-    $options[1]   = $options[1] ? $options[1] : '0.8';
 
-    $form = "
+    $MColorPicker = new MColorPicker('.color-picker');
+    $MColorPicker->render('bootstrap');
+    //$options[0] : "選單呈現類型"預設值
+    $selected_0_0 = ($options[0] == 'accordion') ? 'selected' : '';
+    $selected_0_1 = ($options[0] == 'default') ? 'selected' : '';
+    $selected_0_2 = ($options[0] == 'vertical') ? 'selected' : '';
+    $options[1]   = $options[1] ? $options[1] : '0.8';
+    $cate_arr     = Tad_booking_cate::get_all(['enable' => 1], [], ['title', 'id'], ['sort' => 'ASC'], 'id');
+    $selected     = empty($options[2]) ? 'selected="selected"' : '';
+    $cate_menu    = '<option value="" ' . $selected . '>' . _MB_TADBOOKING_ALL_CATE . '</option>';
+    foreach ($cate_arr as $key => $cate) {
+        $selected = $options[2] == $cate['id'] ? 'selected="selected"' : '';
+        $cate_menu .= "<option value='{$cate['id']}' $selected>{$cate['title']}</option>";
+    }
+    $options[3] = $options[3] ? $options[3] : '#FFFFFF';
+    $options[4] = $options[4] ? $options[4] : '#ececec';
+    $options[5] = $options[5] ? $options[5] : '#5991e5';
+    $options[6] = $options[6] ? $options[6] : '#5991e5';
+    $form       = "
     <ol class='my-form'>
 
         <!--選單呈現類型-->
@@ -71,6 +104,46 @@ function tad_booking_week_edit($options)
             <lable class='my-label'>" . _MB_TADBOOKING_FONT_SIZE . "</lable>
             <div class='my-content'>
                 <input type='text' name='options[1]' class='my-input' value='{$options[1]}'> rem
+            </div>
+        </li>
+        <li class='my-row'>
+            <lable class='my-label'>" . _MB_TADBOOKING_CATE . "</lable>
+            <div class='my-content'>
+                <select name='options[2]' class='my-input'>
+                    $cate_menu
+                </select>
+            </div>
+        </li>
+        <li class='my-row'>
+            <lable class='my-label'>" . _MB_TADBOOKING_ACTIVE_BG . "</lable>
+            <div class='my-content'>
+                <div class='input-group'>
+                    <input type='text' class='my-input color-picker' data-hex='true' name='options[3]' value='{$options[3]}' size=6>
+                </div>
+            </div>
+        </li>
+        <li class='my-row'>
+            <lable class='my-label'>" . _MB_TADBOOKING_INACTIVE_BG . "</lable>
+            <div class='my-content'>
+                <div class='input-group'>
+                    <input type='text' class='my-input color-picker' data-hex='true' name='options[4]' value='{$options[4]}' size=6>
+                </div>
+            </div>
+        </li>
+        <li class='my-row'>
+            <lable class='my-label'>" . _MB_TADBOOKING_ACTIVE_BORDER_COLOR . "</lable>
+            <div class='my-content'>
+                <div class='input-group'>
+                    <input type='text' class='my-input color-picker' data-hex='true' name='options[5]' value='{$options[5]}' size=8>
+                </div>
+            </div>
+        </li>
+        <li class='my-row'>
+            <lable class='my-label'>" . _MB_TADBOOKING_ACTIVE_CONTENT_BORDER_COLOR . "</lable>
+            <div class='my-content'>
+                <div class='input-group'>
+                    <input type='text' class='my-input color-picker' data-hex='true' name='options[6]' value='{$options[6]}' size=8>
+                </div>
             </div>
         </li>
     </ol>

@@ -38,7 +38,7 @@ CREATE TABLE `tad_booking_data` (
 
 CREATE TABLE `tad_booking_files_center` (
   `files_sn` smallint unsigned NOT NULL AUTO_INCREMENT COMMENT '檔案流水號',
-  `col_name` varchar(255) COLLATE utf8mb4_general_ci NOT NULL DEFAULT '' COMMENT '欄位名稱',
+  `col_name` varchar(100) COLLATE utf8mb4_general_ci NOT NULL DEFAULT '' COMMENT '欄位名稱',
   `col_sn` varchar(255) COLLATE utf8mb4_general_ci NOT NULL DEFAULT '' COMMENT '欄位編號',
   `sort` smallint unsigned NOT NULL DEFAULT '0' COMMENT '排序',
   `kind` enum('img','file') COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'img' COMMENT '檔案種類',
@@ -53,7 +53,8 @@ CREATE TABLE `tad_booking_files_center` (
   `upload_date` datetime NOT NULL COMMENT '上傳時間',
   `uid` mediumint unsigned NOT NULL DEFAULT '0' COMMENT '上傳者',
   `tag` varchar(255) COLLATE utf8mb4_general_ci NOT NULL DEFAULT '' COMMENT '註記',
-  PRIMARY KEY (`files_sn`)
+  PRIMARY KEY (`files_sn`),
+  KEY `col_name_col_sn` (`col_name`,`col_sn`)
 ) ENGINE=MyISAM;
 
 

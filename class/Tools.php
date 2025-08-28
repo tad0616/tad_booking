@@ -164,23 +164,12 @@ class Tools
             $_SESSION['tad_booking_adm'] = isset($xoopsUser) && \is_object($xoopsUser) ? $xoopsUser->isAdmin() : false;
         }
 
-        if (!isset($_SESSION['can_booking'])) {
-            $_SESSION['can_booking'] = isset($xoopsUser) && \is_object($xoopsUser) ? array_intersect($_SESSION['xoopsUserGroups'], (array) $xoopsModuleConfig['booking_group']) : false;
-        }
-
         if (!isset($_SESSION['now_user'])) {
             $_SESSION['now_user'] = $user = ($xoopsUser) ? $xoopsUser->toArray() : [];
         }
 
-        if (!isset($_SESSION['can_approve'])) {
-            $item_approval = Tad_booking_item::get_all(['enable' => 1, 'approval !=""'], [], ['id', 'approval'], [], 'id', 'approval');
-            foreach ($item_approval as $item_id => $approval) {
-                $approval_arr = explode(',', $approval);
-                if (in_array($_SESSION['now_user']['uid'], $approval_arr)) {
-                    $_SESSION['can_approve'][] = $item_id;
-                }
-            }
-        }
+        self::can_booking();
+        self::can_approve();
 
         if ($_SESSION['now_user']) {
             if (!isset($_SESSION['SchoolCode'])) {
@@ -191,6 +180,37 @@ class Tools
                 }
             }
         }
+    }
+
+    //can_approve
+    public static function can_approve()
+    {
+        $can_approve = [];
+        if (!isset($_SESSION['can_approve'])) {
+            $item_approval = Tad_booking_item::get_all(['enable' => 1, 'approval !=""'], [], ['id', 'approval'], [], 'id', 'approval');
+            foreach ($item_approval as $item_id => $approval) {
+                $approval_arr = explode(',', $approval);
+                if (in_array($_SESSION['now_user']['uid'], $approval_arr)) {
+                    $_SESSION['can_approve'][] = $item_id;
+                }
+            }
+        } else {
+            $can_approve = $_SESSION['can_approve'];
+        }
+        return $can_approve;
+    }
+
+    //can_booking
+    public static function can_booking()
+    {
+        global $xoopsUser, $xoopsModuleConfig;
+        $can_booking = false;
+        if (!isset($_SESSION['can_booking'])) {
+            $_SESSION['can_booking'] = $can_booking = isset($xoopsUser) && \is_object($xoopsUser) ? array_intersect($_SESSION['xoopsUserGroups'], (array) $xoopsModuleConfig['booking_group']) : false;
+        } else {
+            $can_booking = $_SESSION['can_booking'];
+        }
+        return $can_booking;
     }
 
     //產生刪除預約鈕
