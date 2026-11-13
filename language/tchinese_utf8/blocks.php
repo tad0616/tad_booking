@@ -19,6 +19,7 @@ define("_MB_TADBOOKING_NO_RECORD", "無預約");
 define("_MB_TADBOOKING_PASS", "通過");
 define("_MB_TADBOOKING_APPROVING", "待審中");
 define("_MB_TADBOOKING_BOOKED", "已預約");
+define("_MB_TADBOOKING_NOT_AVAILABLE", "不可預約");
 define('_MB_TADBOOKING_STATUS', '預約情況');
 define('_MB_TADBOOKING_FONT_SIZE', '文字大小');
 define('_MB_TADBOOKING_CATE', '顯示分類');

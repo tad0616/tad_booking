@@ -1,20 +1,22 @@
 <div class="row g-1 my-3">
     <div class="col-lg-auto">
         <div class="input-group">
-        <input type="text" id="startDate" name="startDate" class="Wdate form-control" style="width: 8rem;" onclick="WdatePicker({
-            onpicked: function(dp) {
-                calculateEndDate(dp.cal.getNewDateStr());
-            }})" required value="<{$start_date}>">
+            <label for="startDate" class="visually-hidden"><{$smarty.const._MD_TADBOOKING_START}></label>
+            <input type="text" id="startDate" name="startDate" class="Wdate form-control" style="width: 8rem;" onclick="WdatePicker({
+                onpicked: function(dp) {
+                    calculateEndDate(dp.cal.getNewDateStr());
+                }})" required value="<{$start_date}>">
             <div class="input-group-prepend input-group-addon">
-                <span class="input-group-text"><{$smarty.const._MD_TADBOOKING_START}></span>
+                <span class="input-group-text" aria-hidden="true"><{$smarty.const._MD_TADBOOKING_START}></span>
             </div>
         </div>
     </div>
     <div class="col-lg-auto">
         <div class="input-group">
+            <label for="endDate" class="visually-hidden"><{$smarty.const._MD_TADBOOKING_END}></label>
             <input type="text" id="endDate" name="endDate" class="Wdate form-control" style="width: 8rem;" onclick="WdatePicker({minDate:'#F{$dp.$D(\'startDate\')}'})" required value="<{$end_date}>" onchange="location.href='<{$smarty.server.PHP_SELF}>?start_date='+document.getElementById('startDate').value+'&end_date='+document.getElementById('endDate').value+'&item_id='+document.getElementById('item_id').value;">
             <div class="input-group-prepend input-group-addon">
-                <span class="input-group-text"><{$smarty.const._MD_TADBOOKING_END}></span>
+                <span class="input-group-text" aria-hidden="true"><{$smarty.const._MD_TADBOOKING_END}></span>
             </div>
         </div>
 
@@ -26,7 +28,7 @@
     <{if $item.id|default:false}>
         <div class="col-lg-3">
             <div class="mt-1">
-                <a href="index.php?item_id=<{$item.id}>"><i class="fa-solid fa-pencil"></i>
+                <a href="index.php?item_id=<{$item.id}>"><i class="fa-solid fa-pencil" aria-hidden="true"></i>
                 <{$smarty.const._MD_TADBOOKING_BOOKING_ITEM|sprintf:$item.title}>
                 </a>
             </div>
@@ -82,7 +84,7 @@
                     <td><{$booking_arr.$booking_id.content}></td>
                     <td>
                         <{if $data.booking_date|strtotime > $smarty.now}>
-                            <a href="javascript:delete_booking('<{$item_id}>', '<{$data.booking_date}>', <{$section_id}>, '<{$booking_id}>', '<{$booking_arr.$booking_id.uid}>');" class="btn btn-sm btn-danger"><i class='fa fa-times' ></i> <{$smarty.const._TAD_DEL}></a>
+                            <a href="javascript:delete_booking('<{$item_id}>', '<{$data.booking_date}>', <{$section_id}>, '<{$booking_id}>', '<{$booking_arr.$booking_id.uid}>');" class="btn btn-sm btn-danger"><i class='fa fa-times' aria-hidden="true"></i> <{$smarty.const._TAD_DEL}></a>
                         <{/if}>
                     </td>
                 </tr>

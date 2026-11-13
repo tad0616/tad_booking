@@ -55,25 +55,27 @@ switch ($op) {
 
     default:
         $xoopsTpl->assign('cates', Tad_booking_cate::get_all(['enable' => 1], ['items'], [], ['sort' => 'ASC'], 'id'));
-        if (! empty($item_id)) {
+        if (!empty($item_id)) {
             $item_other_arr[] = 'sections';
             if ($_REQUEST['start_date'] and $_REQUEST['end_date']) {
                 $item_other_arr[] = 'booking_arr';
             }
             $item = Tad_booking_item::get(['id' => $item_id], $item_other_arr);
             // Utility::dd($item);
-            if (! empty($item['booking_arr'])) {
-                $my_batch_booking = Tools::findDatesByDaysOfWeekGrouped($start_date, $end_date, array_keys($week_section_id));
-                foreach ($item['booking_arr'] as $booking_date => $booking_arr) {
-                    $w = date("w", strtotime($booking_date));
-                    foreach ($booking_arr as $section_id => $uid_booking_arr) {
-                        foreach ($uid_booking_arr as $uid => $booking) {
-                            $item['week_sections'][$section_id][$w][$booking_date][$booking['waiting']] = ['name' => $booking['info']['name'], 'booking' => $booking];
-                        }
+
+            // $item['booking_arr'] 是該週預約...先註解掉，不然無法批次預約
+            // if (!empty($item['booking_arr'])) {
+            $my_batch_booking = Tools::findDatesByDaysOfWeekGrouped($start_date, $end_date, array_keys($week_section_id));
+            foreach ($item['booking_arr'] as $booking_date => $booking_arr) {
+                $w = date("w", strtotime($booking_date));
+                foreach ($booking_arr as $section_id => $uid_booking_arr) {
+                    foreach ($uid_booking_arr as $uid => $booking) {
+                        $item['week_sections'][$section_id][$w][$booking_date][$booking['waiting']] = ['name' => $booking['info']['name'], 'booking' => $booking];
                     }
                 }
             }
-            // Utility::dd($item);
+            // }
+
             $xoopsTpl->assign('item', $item);
             $xoopsTpl->assign('my_batch_booking', $my_batch_booking);
             $xoopsTpl->assign('week_section_id', $week_section_id);

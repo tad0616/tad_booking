@@ -77,7 +77,7 @@ define("_MD_TADBOOKING_EDIT", "編輯「%s」");
 define("_MD_TADBOOKING_ITEM", "項目");
 define("_MD_TADBOOKING_APPROVING", "待審核");
 define("_MD_TADBOOKING_WAIT_APPROVING", "%s人待審中");
-define("_MD_TADBOOKING_SELECT_OPTION", "請選擇預約項目：");
+define("_MD_TADBOOKING_SELECT_OPTION", "選擇預約項目，並跳轉至該項目預約畫面");
 define("_MD_TADBOOKING_PREVIOUS_WEEK", "上一週");
 define("_MD_TADBOOKING_NEXT_WEEK", "下一週");
 define('_MD_TADBOOKING_ITEM_NEED_APPROVAL_DESC', '<li>「%s」需審核，請耐心等候！</li>');
@@ -116,3 +116,5 @@ define("_MD_TADBOOKING_NON_RESERVABLE_DATE", "非可預約日期");
 define("_MD_TADBOOKING_START", "起");
 define("_MD_TADBOOKING_END", "止");
 define("_MD_TADBOOKING_BOOKED", "已預約");
+
+define("_MD_TADBOOKING_NOT_AVAILABLE", "不可預約");

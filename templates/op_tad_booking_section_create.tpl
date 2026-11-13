@@ -26,17 +26,17 @@
       <table class="table table-striped table-hover table-bordered">
         <thead>
           <tr class="bg-light">
-            <th class="text-center">
+            <th scope="col" class="text-center">
               <!--時段標題-->
               <{$smarty.const._MD_TADBOOKING_SECTION_TITLE}>
             </th>
             <{section name=i loop=7}>
-              <th class="text-center" style="background-color: #c1cff0;">
+              <th scope="col" class="text-center" style="background-color: #c1cff0;">
                 <{assign var="w" value="_MD_TADBOOKING_W`$smarty.section.i.index`"}>
                 <{$smarty.const.$w}>
               </th>
             <{/section}>
-            <th class="text-center">
+            <th scope="col" class="text-center">
               <{$smarty.const._TAD_FUNCTION}>
             </th>
           </tr>

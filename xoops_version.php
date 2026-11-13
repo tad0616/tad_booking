@@ -73,7 +73,7 @@ $modversion['blocks'] = [
         'show_func' => 'tad_booking_today',
         'template' => 'tad_booking_today.tpl',
         'edit_func' => 'tad_booking_today_edit',
-        'options' => 'default|0.8||#FFFFFF|#ececec|#74af52|#74af52',
+        'options' => 'default|0.8||#FFFFFF|#ececec|#2d5a1e|#2d5a1e',
     ],
     [
         'file' => 'tad_booking_week.php',
@@ -82,7 +82,7 @@ $modversion['blocks'] = [
         'show_func' => 'tad_booking_week',
         'template' => 'tad_booking_week.tpl',
         'edit_func' => 'tad_booking_week_edit',
-        'options' => 'default|0.8||#FFFFFF|#ececec|#5991e5|#5991e5',
+        'options' => 'default|0.8||#FFFFFF|#ececec|#1a4d8c|#1a4d8c',
     ],
 ];
 

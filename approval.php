@@ -90,7 +90,7 @@ switch ($op) {
             $item_id_arr = array_column($booking_data, 'item_id');
             if ($item_id_arr) {
                 $item_ids = implode(',', $item_id_arr);
-                $items    = Tad_booking_item::get_all(["`id` IN($item_ids)"], [], [], [], 'id');
+                $items    = Tad_booking_item::get_all(["`id` IN($item_ids)"], ['sections'], [], [], 'id');
             }
             $xoopsTpl->assign('booking_data', $booking_data);
             $xoopsTpl->assign('booking', $booking);

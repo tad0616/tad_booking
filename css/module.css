@@ -15,7 +15,7 @@ h1.my,
 h2.my,
 h1 > span.my,
 h2 > span.my {
-  padding: 6px;
+  padding: 0.42857rem;
   /* 離標題邊框距離 */
   text-align: left;
   /* 文字靠左 */
@@ -32,7 +32,7 @@ h5.my,
 h3 > span.my,
 h4 > span.my,
 h5 > span.my {
-  padding: 6px;
+  padding: 0.42857rem;
   /* 離標題邊框距離 */
   text-align: left;
   /* 文字靠左 */
@@ -44,7 +44,7 @@ h5 > span.my {
 }
 
 .my-title {
-  padding: 6px;
+  padding: 0.42857rem;
   /* 離標題邊框距離 */
   text-align: left;
   /* 文字靠左 */
@@ -55,32 +55,32 @@ h5 > span.my {
 }
 
 .my-border {
-  padding: 12px 20px;
+  padding: 0.85714rem 1.42857rem;
   border: 1px solid rgb(225, 225, 225);
-  border-radius: 8px;
+  border-radius: 0.57143rem;
   background: rgb(245, 245, 245);
   /* box-shadow: 0px 0px 6px 1px rgba(37, 37, 37, 0.2); */
-  margin: 10px auto;
+  margin: 0.71429rem auto;
 }
 
 .my-sm-border {
-  padding: 6px 10px 8px 10px;
+  padding: 0.42857rem 0.71429rem 0.57143rem 0.71429rem;
   border: 1px solid rgb(225, 225, 225);
-  border-radius: 4px;
+  border-radius: 0.28571rem;
   background: rgb(245, 245, 245);
-  margin: 10px auto;
+  margin: 0.71429rem auto;
 }
 
 ol {
   list-style-type: decimal;
   list-style-position: outside;
-  padding-left: 20px;
+  padding-left: 1.42857rem;
 }
 
 ul {
   list-style-type: disc;
   list-style-position: outside;
-  padding-left: 20px;
+  padding-left: 1.42857rem;
 }
 
 /* 修改 Tooltip 背景和文字顏色 */
@@ -137,7 +137,7 @@ label {
 }
 
 .empty {
-  color: rgb(185, 216, 245);
+  color: rgb(0, 102, 204);
 }
 
 .line th {
@@ -156,7 +156,7 @@ label {
 }
 
 .btn-coral {
-  color: #fff;
+  color: #000;
   background-color: coral;
   border-color: coral;
 }
@@ -164,7 +164,7 @@ label {
 .btn-coral:hover,
 .btn-coral:focus,
 .btn-coral:active:hover {
-  color: #fff;
+  color: #000;
   background-color: coral;
   border-color: coral;
 }
@@ -176,8 +176,8 @@ label {
 
 .my-badge {
   border-radius: 4px;
-  padding: 3px 6px;
-  font-size: 0.8em;
+  padding: 0.21429rem 0.42857rem;
+  font-size: 0.8rem;
 }
 
 .num {
@@ -192,17 +192,17 @@ label {
 .keyword {
   background-color: yellow;
   color: #000000;
-  border-radius: 4px;
-  padding: 2px;
+  border-radius: 0.28571rem;
+  padding: 0.14286rem;
 }
 
 .status-0 {
-  color: gray;
+  color: rgb(80, 80, 80);
   font-size: 0.8rem;
 }
 
 .approving {
-  color: rgb(158, 79, 79);
+  color: rgb(110, 50, 50);
 }
 
 .vtb li.w9 {

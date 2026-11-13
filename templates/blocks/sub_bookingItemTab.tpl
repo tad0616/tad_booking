@@ -10,23 +10,23 @@
                 <table class="table table-sm table-striped table-hover table-bordered">
                     <thead>
                         <tr>
-                            <td class="text-center bg-light section-txt">
+                            <th scope="col" class="text-center bg-light section-txt">
                                 <div><{$smarty.now|date_format:'%Y'}></div>
                                 <div><{$smarty.const._MB_TADBOOKING_SECTION}></div>
-                            </td>
+                            </th>
                             <{foreach from=$block.week_data.week_dates key=w item=date}>
                                 <{assign var="w" value="_MB_TADBOOKING_W`$w`"}>
-                                <td class="text-center bg-light section-txt">
+                                <th scope="col" class="text-center bg-light section-txt">
                                     <div><{$date|substr:5:10}></div>
                                     <div><{$smarty.const.$w}></div>
-                                </td>
+                                </th>
                             <{/foreach}>
                         </tr>
                     </thead>
                     <tbody>
                         <{foreach from=$item.sections key=section_id item=section}>
                             <tr>
-                                <td class="text-center section-txt"><{$section.title|replace:" ":""}></td>
+                                <th scope="row" class="text-center section-txt"><{$section.title|replace:" ":""}></th>
                                 <{foreach from=$block.week_data.week_dates key=w item=date}>
                                     <td class="section-txt text-center">
                                         <{if $w|in_array:$section.week_arr}>
@@ -42,14 +42,14 @@
                                                             <{/if}>
                                                             <{$booking.info.name}>
                                                             <{if $booking.status==0}>
-                                                                <span style="color: #ad8b93;"><{$smarty.const._MB_TADBOOKING_APPROVING}></span>
+                                                                <span style="color: #83696f;"><{$smarty.const._MB_TADBOOKING_APPROVING}></span>
                                                             <{/if}>
                                                         <{else}>
                                                             <{if $booking.status==1}>
                                                                 <i class="fa-solid fa-circle-check"></i>
                                                                 <{$smarty.const._MB_TADBOOKING_BOOKED}>
                                                             <{else}>
-                                                                <span style="color: #ad8b93;">
+                                                                <span style="color: #83696f;">
                                                                     <i class="fa-regular fa-hourglass-half"></i>
                                                                     <{$smarty.const._MB_TADBOOKING_APPROVING}>
                                                                 </span>
@@ -58,7 +58,7 @@
                                                     </div>
                                                 <{/foreach}>
                                             <{elseif $date|strtotime > $smarty.now}>
-                                                <span style="color: #8ba2ad;">
+                                                <span style="color: #637a85;">
                                                     <i class="fa-thin fa-circle-check"></i>
                                                     <{$smarty.const._MB_TADBOOKING_NO}>
                                                 </span>
@@ -66,8 +66,9 @@
 
                                             <{/if}>
                                         <{else}>
-                                            <span class="text-danger">
+                                            <span class="text-danger" title="<{$smarty.const._MB_TADBOOKING_NOT_AVAILABLE}>">
                                                 <i class="fa fa-times" aria-hidden="true"></i>
+                                                <span class="sr-only"><{$smarty.const._MB_TADBOOKING_NOT_AVAILABLE}></span>
                                             </span>
                                         <{/if}>
                                     </td>

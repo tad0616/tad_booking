@@ -205,11 +205,11 @@ class Tools
     {
         global $xoopsUser, $xoopsModuleConfig;
         $can_booking = false;
-        if (!isset($_SESSION['can_booking'])) {
-            $_SESSION['can_booking'] = $can_booking = isset($xoopsUser) && \is_object($xoopsUser) ? array_intersect($_SESSION['xoopsUserGroups'], (array) $xoopsModuleConfig['booking_group']) : false;
-        } else {
-            $can_booking = $_SESSION['can_booking'];
-        }
+        // if (!isset($_SESSION['can_booking'])) {
+        $_SESSION['can_booking'] = $can_booking = isset($xoopsUser) && \is_object($xoopsUser) ? array_intersect($_SESSION['xoopsUserGroups'], (array) $xoopsModuleConfig['booking_group']) : false;
+        // } else {
+        //     $can_booking = $_SESSION['can_booking'];
+        // }
         return $can_booking;
     }
 

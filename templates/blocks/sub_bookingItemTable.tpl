@@ -2,7 +2,7 @@
 <thead>
     <tr>
         <{foreach from=$item.sections item=section}>
-        <td class="bg-light text-center today-section-txt"><{$section.title|replace:" ":""}></td>
+        <th scope="col" class="bg-light text-center today-section-txt"><{$section.title|replace:" ":""}></th>
         <{/foreach}>
     </tr>
 </thead>
@@ -22,14 +22,14 @@
                                     <{/if}>
                                     <{$booking_data.who.info.name}>
                                     <{if $booking_data.status==0}>
-                                        <span style="color: #ad8b93;"><{$smarty.const._MB_TADBOOKING_APPROVING}></span>
+                                        <span style="color: #83696f;"><{$smarty.const._MB_TADBOOKING_APPROVING}></span>
                                     <{/if}>
                                 <{else}>
                                     <{if $booking_data.status==1}>
                                         <i class="fa-solid fa-circle-check"></i>
                                         <{$smarty.const._MB_TADBOOKING_BOOKED}>
                                     <{else}>
-                                        <span style="color: #ad8b93;">
+                                        <span style="color: #83696f;">
                                             <i class="fa-regular fa-hourglass-half"></i>
                                             <{$smarty.const._MB_TADBOOKING_APPROVING}>
                                         </span>
@@ -38,13 +38,14 @@
                             </div>
                         <{/foreach}>
                     <{else}>
-                        <span style="color: #8ba2ad;">
+                        <span style="color: #637a85;">
                             <i class="fa-thin fa-circle-check"></i><{$smarty.const._MB_TADBOOKING_NO}>
                         </span>
                     <{/if}>
                 <{else}>
-                    <span class="text-danger">
+                    <span class="text-danger" title="<{$smarty.const._MB_TADBOOKING_NOT_AVAILABLE}>">
                         <i class="fa fa-times" aria-hidden="true"></i>
+                        <span class="sr-only"><{$smarty.const._MB_TADBOOKING_NOT_AVAILABLE}></span>
                     </span>
                 <{/if}>
             </td>

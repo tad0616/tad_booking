@@ -15,8 +15,8 @@
                 <table class="table table-striped table-hover">
                     <thead>
                         <tr>
-                            <th><{$smarty.const._MA_TADBOOKING_OLD_TABLE}></th>
-                            <th><{$smarty.const._MA_TADBOOKING_DATA_AMOUNT}></th>
+                            <th scope="col"><{$smarty.const._MA_TADBOOKING_OLD_TABLE}></th>
+                            <th scope="col"><{$smarty.const._MA_TADBOOKING_DATA_AMOUNT}></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -39,8 +39,8 @@
                 <table class="table table-striped table-hover">
                     <thead>
                         <tr>
-                            <th><{$smarty.const._MA_TADBOOKING_NEW_TABLE}></th>
-                            <th><{$smarty.const._MA_TADBOOKING_DATA_AMOUNT}></th>
+                            <th scope="col"><{$smarty.const._MA_TADBOOKING_NEW_TABLE}></th>
+                            <th scope="col"><{$smarty.const._MA_TADBOOKING_DATA_AMOUNT}></th>
                         </tr>
                     </thead>
                     <tbody>

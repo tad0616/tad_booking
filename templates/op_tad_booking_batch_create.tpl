@@ -82,7 +82,10 @@
                                     <input type="checkbox" name="week_section_id[<{$w}>][<{$section_id}>]" value="<{$section_id}>">
                                 <{/if}>
                             <{else}>
-                                <span class="text-danger"><i class="fa fa-times" aria-hidden="true"></i></span>
+                                <span class="text-danger" title="<{$smarty.const._MD_TADBOOKING_NOT_AVAILABLE}>">
+                                    <i class="fa fa-times" aria-hidden="true"></i>
+                                    <span class="sr-only"><{$smarty.const._MD_TADBOOKING_NOT_AVAILABLE}></span>
+                                </span>
                             <{/if}>
                         </div>
                     </li>

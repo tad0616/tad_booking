@@ -19,6 +19,7 @@ define("_MB_TADBOOKING_NO_RECORD", "No reservation");
 define("_MB_TADBOOKING_PASS", "PASS");
 define("_MB_TADBOOKING_APPROVING", "Awaiting review");
 define("_MB_TADBOOKING_BOOKED", "Booked");
+define("_MB_TADBOOKING_NOT_AVAILABLE", "Not Available");
 define('_MB_TADBOOKING_STATUS', 'Booking status');
 define('_MB_TADBOOKING_FONT_SIZE', 'Text size');
 define('_MB_TADBOOKING_CATE', 'Display Category');

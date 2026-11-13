@@ -134,9 +134,12 @@ switch ($op) {
         die(_TAD_SORTED . " (" . date("Y-m-d H:i:s") . ")");
 
     default:
-        $where_arr['enable'] = '1';
+        $where_arr = [];
+        if (!$_SESSION['tad_booking_adm']) {
+            $where_arr['enable'] = '1';
+        }
         Tad_booking_cate::index($where_arr, ['item_arr']);
-        if (! empty($id)) {
+        if (!empty($id)) {
             $where_arr['id'] = $id;
             Tad_booking_cate::show($where_arr);
         }

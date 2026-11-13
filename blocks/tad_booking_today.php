@@ -21,8 +21,8 @@ function tad_booking_today($options)
 
     $options[3]     = $options[3] ? $options[3] : '#FFFFFF';
     $options[4]     = $options[4] ? $options[4] : '#ececec';
-    $options[5]     = $options[5] ? $options[5] : '#74af52';
-    $options[6]     = $options[6] ? $options[6] : '#74af52';
+    $options[5]     = $options[5] ? $options[5] : '#2d5a1e';
+    $options[6]     = $options[6] ? $options[6] : '#2d5a1e';
     $block['today'] = date('Y-m-d');
     $block['type']  = $options[0] ? $options[0] : 'default';
 
@@ -78,14 +78,14 @@ function tad_booking_today_edit($options)
     }
     $options[3] = $options[3] ? $options[3] : '#FFFFFF';
     $options[4] = $options[4] ? $options[4] : '#ececec';
-    $options[5] = $options[5] ? $options[5] : '#74af52';
-    $options[6] = $options[6] ? $options[6] : '#74af52';
+    $options[5] = $options[5] ? $options[5] : '#2d5a1e';
+    $options[6] = $options[6] ? $options[6] : '#2d5a1e';
     $form       = "
     <ol class='my-form'>
 
         <!--選單呈現類型-->
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TADBOOKING_TAB_TYPE . "</lable>
+            <label class='my-label'>" . _MB_TADBOOKING_TAB_TYPE . "</lable>
             <div class='my-content'>
                 <select name='options[0]' class='my-input'>
                     <option value='accordion' $selected_0_0>" . _MB_TADBOOKING_ACCORDION . "</option>
@@ -95,13 +95,13 @@ function tad_booking_today_edit($options)
             </div>
         </li>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TADBOOKING_FONT_SIZE . "</lable>
+            <label class='my-label'>" . _MB_TADBOOKING_FONT_SIZE . "</lable>
             <div class='my-content'>
                 <input type='text' name='options[1]' class='my-input' value='{$options[1]}'> rem
             </div>
         </li>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TADBOOKING_CATE . "</lable>
+            <label class='my-label'>" . _MB_TADBOOKING_CATE . "</lable>
             <div class='my-content'>
                 <select name='options[2]' class='my-input'>
                     $cate_menu
@@ -109,7 +109,7 @@ function tad_booking_today_edit($options)
             </div>
         </li>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TADBOOKING_ACTIVE_BG . "</lable>
+            <label class='my-label'>" . _MB_TADBOOKING_ACTIVE_BG . "</lable>
             <div class='my-content'>
                 <div class='input-group'>
                     <input type='text' class='my-input color-picker' data-hex='true' name='options[3]' value='{$options[3]}' size=6>
@@ -117,7 +117,7 @@ function tad_booking_today_edit($options)
             </div>
         </li>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TADBOOKING_INACTIVE_BG . "</lable>
+            <label class='my-label'>" . _MB_TADBOOKING_INACTIVE_BG . "</lable>
             <div class='my-content'>
                 <div class='input-group'>
                     <input type='text' class='my-input color-picker' data-hex='true' name='options[4]' value='{$options[4]}' size=6>
@@ -125,7 +125,7 @@ function tad_booking_today_edit($options)
             </div>
         </li>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TADBOOKING_ACTIVE_BORDER_COLOR . "</lable>
+            <label class='my-label'>" . _MB_TADBOOKING_ACTIVE_BORDER_COLOR . "</lable>
             <div class='my-content'>
                 <div class='input-group'>
                     <input type='text' class='my-input color-picker' data-hex='true' name='options[5]' value='{$options[5]}' size=8>
@@ -133,7 +133,7 @@ function tad_booking_today_edit($options)
             </div>
         </li>
         <li class='my-row'>
-            <lable class='my-label'>" . _MB_TADBOOKING_ACTIVE_CONTENT_BORDER_COLOR . "</lable>
+            <label class='my-label'>" . _MB_TADBOOKING_ACTIVE_CONTENT_BORDER_COLOR . "</lable>
             <div class='my-content'>
                 <div class='input-group'>
                     <input type='text' class='my-input color-picker' data-hex='true' name='options[6]' value='{$options[6]}' size=8>

@@ -116,3 +116,4 @@ define("_MD_TADBOOKING_NON_RESERVABLE_DATE", "Non Reservable Date");
 define("_MD_TADBOOKING_START", "Start");
 define("_MD_TADBOOKING_END", "Stop");
 define("_MD_TADBOOKING_BOOKED", "Booked");
+define("_MD_TADBOOKING_NOT_AVAILABLE", "Not Available");

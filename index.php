@@ -2,6 +2,7 @@
 
 use Xmf\Request;
 use XoopsModules\Tadtools\Bootstrap3Editable;
+use XoopsModules\Tadtools\BootstrapTable;
 use XoopsModules\Tadtools\SweetAlert;
 use XoopsModules\Tadtools\Utility;
 use XoopsModules\Tad_booking\Tad_booking_cate;
@@ -33,6 +34,7 @@ switch ($op) {
             Utility::test($item, 'item', 'dd');
             $xoopsTpl->assign('item', $item);
         }
+        BootstrapTable::render();
         $Bootstrap3Editable     = new Bootstrap3Editable();
         $Bootstrap3EditableCode = $Bootstrap3Editable->render('.editable', 'ajax.php');
         $xoopsTpl->assign('Bootstrap3EditableCode', $Bootstrap3EditableCode);

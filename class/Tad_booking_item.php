@@ -16,12 +16,12 @@ class Tad_booking_item
 {
     // 過濾用變數的設定
     public static $filter_arr = [
-        'int' => ['id', 'cate_id', 'sort'], //數字類的欄位
-        'html' => ['desc'], //含網頁語法的欄位（所見即所得的內容）
-        'text' => [], //純大量文字欄位
-        'json' => ['info'], //內容為 json 格式的欄位
-        'pass' => [], //不予過濾的欄位
-        'explode' => ['approval'], //用分號隔開的欄位
+        'int'     => ['id', 'cate_id', 'sort'], //數字類的欄位
+        'html'    => ['desc'],                  //含網頁語法的欄位（所見即所得的內容）
+        'text'    => [],                        //純大量文字欄位
+        'json'    => ['info'],                  //內容為 json 格式的欄位
+        'pass'    => ['files'],                 //不予過濾的欄位
+        'explode' => ['approval'],              //用分號隔開的欄位
     ];
 
     //取得tad_booking_item所有資料陣列
@@ -142,7 +142,7 @@ class Tad_booking_item
         //上傳工具
         $TadUpFiles = new TadUpFiles("tad_booking");
         $TadUpFiles->set_col("tad_booking_item_id", $data['id']);
-        $data['files'] = $TadUpFiles->show_files('tad_booking_item_files', true, 'thumb', false, false, null, null, false);
+        $data['files'] = $TadUpFiles->show_files('tad_booking_item_files', true, 'thumb', true, false, null, null, false);
 
         if ($data['info']) {
             foreach ($data['info'] as $approval_uid => $approver) {

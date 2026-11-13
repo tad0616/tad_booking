@@ -7,7 +7,7 @@
         color:blue;
     }
     .status0{
-        color:#8ba2ad;
+        color:#637a85;
     }
 </style>
 <div id="bTab-<{$block.randStr}>">
