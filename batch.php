@@ -47,18 +47,43 @@ switch ($op) {
         //XOOPS表單安全檢查
         Utility::xoops_security_check(__FILE__, __LINE__, "batch.php?item_id={$item_id}");
 
-        // 整理預約資料：星期、時段為整數，日期必須合法
+        // 由伺服器端讀取項目資料，不信任表單傳來的審核設定與時段
+        $item = Tad_booking_item::get(['id' => $item_id], ['sections']);
+        if (empty($item) || empty($item['enable'])) {
+            redirect_header('batch.php', 3, _MD_TADBOOKING_NO_PERMISSION);
+        }
+        $approval = $item['approval'];
+        $is_adm   = !empty($_SESSION['tad_booking_adm']);
+        $min_date = date('Y-m-d');
+        $max_date = Tools::end_date($xoopsModuleConfig['max_booking_week']);
+
+        // 整理預約資料：時段必須屬於此項目且當天開放，日期必須合法、符合星期，且在可預約範圍內
         $clean_week_section = [];
         foreach ($booking_week_section as $w => $week_section_arr) {
+            $w = (int) $w;
             foreach ((array) $week_section_arr as $s_id => $booking_date_arr) {
+                $s_id = (int) $s_id;
+                if (!isset($item['sections'][$s_id]) || !in_array($w, (array) $item['sections'][$s_id]['week_arr'])) {
+                    continue;
+                }
                 foreach ((array) $booking_date_arr as $b_date) {
-                    if (Tools::valid_date($b_date)) {
-                        $clean_week_section[(int) $w][(int) $s_id][] = $b_date;
+                    if (!Tools::valid_date($b_date) || (int) date('w', strtotime($b_date)) !== $w) {
+                        continue;
                     }
+                    if ($b_date < $start_date || $b_date > $end_date) {
+                        continue;
+                    }
+                    if (!$is_adm && ($b_date < $min_date || $b_date > $max_date)) {
+                        continue;
+                    }
+                    $clean_week_section[$w][$s_id][] = $b_date;
                 }
             }
         }
         $booking_week_section = $clean_week_section;
+        if (empty($booking_week_section)) {
+            redirect_header("batch.php?item_id={$item_id}", 3, _MD_TADBOOKING_NON_RESERVABLE_DATE);
+        }
 
         $now_user_name = empty($_SESSION['now_user']['name']) ? $_SESSION['now_user']['uname'] : $_SESSION['now_user']['name'];
         $booking_id    = Tad_booking::store(['start_date' => $start_date, 'end_date' => $end_date, 'content' => $content, 'info' => ['name' => $now_user_name, 'email' => $_SESSION['now_user']['email']], 'batch' => ['dates' => $booking_week_section, 'start_date' => $start_date, 'end_date' => $end_date]]);
