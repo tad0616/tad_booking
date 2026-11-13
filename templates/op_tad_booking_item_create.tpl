@@ -1,4 +1,4 @@
-<form action="<{$smarty.server.PHP_SELF}>" method="post" id="myForm" enctype="multipart/form-data">
+<form action="manager.php" method="post" id="myForm" enctype="multipart/form-data">
 
 
     <!--類別編號-->

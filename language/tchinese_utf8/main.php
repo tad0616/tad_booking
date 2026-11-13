@@ -118,3 +118,6 @@ define("_MD_TADBOOKING_END", "止");
 define("_MD_TADBOOKING_BOOKED", "已預約");
 
 define("_MD_TADBOOKING_NOT_AVAILABLE", "不可預約");
+define("_MD_TADBOOKING_ILLEGAL_REQUEST", "不合法的請求來源");
+define("_MD_TADBOOKING_NO_PERMISSION", "您沒有操作此筆資料的權限");
+define("_MD_TADBOOKING_INVALID_DATE", "日期格式錯誤");

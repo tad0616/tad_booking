@@ -19,7 +19,7 @@
             <button type="button" class="btn btn-primary flex-shrink-0" onclick="
                 var itemId = document.getElementById('item_id').value;
                 if(itemId) {
-                    location.href='<{$smarty.server.PHP_SELF}>?<{if $and_date|default:0}>start_date='+document.getElementById('startDate').value+'&end_date='+document.getElementById('endDate').value+'&content='+document.getElementById('content').value+'&<{/if}>item_id='+itemId+'#xoops_contents';
+                    location.href=location.pathname+'?<{if $and_date|default:0}>start_date='+document.getElementById('startDate').value+'&end_date='+document.getElementById('endDate').value+'&content='+document.getElementById('content').value+'&<{/if}>item_id='+itemId+'#xoops_contents';
                 }
             ">前往</button>
         </div>

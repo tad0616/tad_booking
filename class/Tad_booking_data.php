@@ -209,13 +209,13 @@ class Tad_booking_data
 
         $and = '';
         if ($booking_date) {
-            $and .= "and `booking_date` = '$booking_date'";
+            $and .= " and `booking_date` = '" . $xoopsDB->escape($booking_date) . "'";
         }
         if ($booking_id) {
-            $and .= "and `booking_id` = '$booking_id'";
+            $and .= " and `booking_id` = '" . (int) $booking_id . "'";
         }
         if ($section_id) {
-            $and .= "and `section_id` = '$section_id'";
+            $and .= " and `section_id` = '" . (int) $section_id . "'";
         }
 
         $sql = "DELETE FROM `" . $xoopsDB->prefix("tad_booking_data") . "`
@@ -227,6 +227,8 @@ class Tad_booking_data
     public static function max_waiting($section_id = '', $booking_date = '')
     {
         global $xoopsDB;
+        $section_id    = (int) $section_id;
+        $booking_date  = $xoopsDB->escape((string) $booking_date);
         $sql           = "SELECT MAX(`waiting`) FROM `" . $xoopsDB->prefix("tad_booking_data") . "` WHERE `section_id` = '{$section_id}' AND `booking_date` = '{$booking_date}'";
         $result        = $xoopsDB->query($sql) or Utility::web_error($sql);
         list($waiting) = $xoopsDB->fetchRow($result);
@@ -243,7 +245,8 @@ class Tad_booking_data
             return;
         }
 
-        $sql = "SELECT COUNT(*) FROM `" . $xoopsDB->prefix("tad_booking_data") . "`
+        $booking_id = (int) $booking_id;
+        $sql        = "SELECT COUNT(*) FROM `" . $xoopsDB->prefix("tad_booking_data") . "`
         WHERE `booking_id`='{$booking_id}'";
         $result      = $xoopsDB->queryF($sql) or Utility::web_error($sql);
         list($count) = $xoopsDB->fetchRow($result);

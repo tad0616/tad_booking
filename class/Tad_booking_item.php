@@ -1,6 +1,7 @@
 <?php
 namespace XoopsModules\Tad_booking;
 
+use Xmf\Request;
 use XoopsModules\Tadtools\Bootstrap3Editable;
 use XoopsModules\Tadtools\CkEditor;
 use XoopsModules\Tadtools\FormValidator;
@@ -173,7 +174,9 @@ class Tad_booking_item
         }
 
         if (in_array('week_dates', $other_arr) || in_array('all', $other_arr)) {
-            $week_data = Tools::findDatesByTargetDay($_GET['date']);
+            // 只接受合法日期，避免不合法輸入造成例外
+            $target_date = Request::getString('date', '', 'GET');
+            $week_data   = Tools::findDatesByTargetDay(Tools::valid_date($target_date) ? $target_date : null);
             foreach ($week_data as $key => $value) {
                 $data[$key] = $value;
             }
@@ -315,7 +318,7 @@ class Tad_booking_item
                 $approval_info[$approval_uid]['name']  = empty($approval_info[$approval_uid]['name']) ? $user->uname() : $approval_info[$approval_uid]['name'];
                 $approval_info[$approval_uid]['email'] = $user->email();
             }
-            $info = \json_encode($approval_info, 256);
+            $info = $xoopsDB->escape(\json_encode($approval_info, 256));
         }
 
         $sql = "INSERT INTO `" . $xoopsDB->prefix("tad_booking_item") . "` (
@@ -389,7 +392,7 @@ class Tad_booking_item
                     $approval_info[$approval_uid]['name']  = empty($approval_info[$approval_uid]['name']) ? $user->uname() : $approval_info[$approval_uid]['name'];
                     $approval_info[$approval_uid]['email'] = $user->email();
                 }
-                $info = \json_encode($approval_info, 256);
+                $info = $xoopsDB->escape(\json_encode($approval_info, 256));
             }
 
             $sql = "UPDATE `" . $xoopsDB->prefix("tad_booking_item") . "` SET
@@ -425,7 +428,7 @@ class Tad_booking_item
 
         $and = '';
         if ($id) {
-            $and .= "and `id` = '$id'";
+            $and .= "and `id` = '" . (int) $id . "'";
         }
 
         $sql = "DELETE FROM `" . $xoopsDB->prefix("tad_booking_item") . "`

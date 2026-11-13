@@ -63,16 +63,16 @@ class Tad_booking_week
         $and = '';
 
         if ($booking_id) {
-            $and .= "and `booking_id` = '$booking_id'";
+            $and .= " and `booking_id` = '" . (int) $booking_id . "'";
         }
         if ($section_id) {
-            $and .= "and `section_id` = '$section_id'";
+            $and .= " and `section_id` = '" . (int) $section_id . "'";
         }
         if ($start_date) {
-            $and .= "and `start_date` = '$start_date'";
+            $and .= " and `start_date` = '" . $xoopsDB->escape($start_date) . "'";
         }
         if ($end_date) {
-            $and .= "and `end_date` = '$end_date'";
+            $and .= " and `end_date` = '" . $xoopsDB->escape($end_date) . "'";
         }
 
         $sql = "DELETE FROM `" . $xoopsDB->prefix("tad_booking_week") . "` WHERE 1 $and";

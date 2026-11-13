@@ -1,10 +1,9 @@
 <?php
-
 $modversion = [];
 
 //---模組基本資訊---//
 $modversion['name']        = _MI_TADBOOKING_NAME;
-$modversion['version']     = $_SESSION['xoops_version'] >= 20511 ? '1.1.0-Stable' : '1.1';
+$modversion['version']     = $_SESSION['xoops_version'] >= 20511 ? '1.2.0-Stable' : '1.2';
 $modversion['description'] = _MI_TADBOOKING_DESC;
 $modversion['author']      = _MI_TADBOOKING_AUTHOR;
 $modversion['credits']     = _MI_TADBOOKING_CREDITS;
@@ -14,7 +13,7 @@ $modversion['image']       = "images/logo.png";
 $modversion['dirname']     = basename(__DIR__);
 
 //---模組狀態資訊---//
-$modversion['release_date']        = '2025-08-27';
+$modversion['release_date']        = '2026-11-13';
 $modversion['module_website_url']  = 'https://www.tad0616.net';
 $modversion['module_website_name'] = _MI_TADBOOKING_AUTHOR_WEB;
 $modversion['module_status']       = 'release';
@@ -25,9 +24,9 @@ $modversion['min_xoops']           = '2.5';
 
 //---paypal資訊---//
 $modversion['paypal'] = [
-    'business' => 'tad0616@gmail.com',
-    'item_name' => 'Donation : ' . _MI_TADBOOKING_AUTHOR,
-    'amount' => 0,
+    'business'      => 'tad0616@gmail.com',
+    'item_name'     => 'Donation : ' . _MI_TADBOOKING_AUTHOR,
+    'amount'        => 0,
     'currency_code' => 'USD',
 ];
 
@@ -67,48 +66,48 @@ $modversion['templates'] = [
 //---區塊設定---//
 $modversion['blocks'] = [
     [
-        'file' => 'tad_booking_today.php',
-        'name' => _MI_TAD_BOOKING_TODAY_BLOCK_NAME,
+        'file'        => 'tad_booking_today.php',
+        'name'        => _MI_TAD_BOOKING_TODAY_BLOCK_NAME,
         'description' => _MI_TAD_BOOKING_TODAY_BLOCK_DESC,
-        'show_func' => 'tad_booking_today',
-        'template' => 'tad_booking_today.tpl',
-        'edit_func' => 'tad_booking_today_edit',
-        'options' => 'default|0.8||#FFFFFF|#ececec|#2d5a1e|#2d5a1e',
+        'show_func'   => 'tad_booking_today',
+        'template'    => 'tad_booking_today.tpl',
+        'edit_func'   => 'tad_booking_today_edit',
+        'options'     => 'default|0.8||#FFFFFF|#ececec|#2d5a1e|#2d5a1e',
     ],
     [
-        'file' => 'tad_booking_week.php',
-        'name' => _MI_TAD_BOOKING_WEEK_BLOCK_NAME,
+        'file'        => 'tad_booking_week.php',
+        'name'        => _MI_TAD_BOOKING_WEEK_BLOCK_NAME,
         'description' => _MI_TAD_BOOKING_WEEK_BLOCK_DESC,
-        'show_func' => 'tad_booking_week',
-        'template' => 'tad_booking_week.tpl',
-        'edit_func' => 'tad_booking_week_edit',
-        'options' => 'default|0.8||#FFFFFF|#ececec|#1a4d8c|#1a4d8c',
+        'show_func'   => 'tad_booking_week',
+        'template'    => 'tad_booking_week.tpl',
+        'edit_func'   => 'tad_booking_week_edit',
+        'options'     => 'default|0.8||#FFFFFF|#ececec|#1a4d8c|#1a4d8c',
     ],
 ];
 
 $modversion['config'] = [
     [
-        'name' => 'booking_group',
-        'title' => '_MI_TAD_BOOKING_BOOKING_GROUP',
+        'name'        => 'booking_group',
+        'title'       => '_MI_TAD_BOOKING_BOOKING_GROUP',
         'description' => '_MI_TAD_BOOKING_BOOKING_GROUP_DESC',
-        'formtype' => 'group_multi',
-        'valuetype' => 'array',
-        'default' => '1',
+        'formtype'    => 'group_multi',
+        'valuetype'   => 'array',
+        'default'     => '1',
     ],
     [
-        'name' => 'max_booking_week',
-        'title' => '_MI_TAD_BOOKING_MAX_BOOKING_WEEK',
+        'name'        => 'max_booking_week',
+        'title'       => '_MI_TAD_BOOKING_MAX_BOOKING_WEEK',
         'description' => '_MI_TAD_BOOKING_MAX_BOOKING_WEEK_DESC',
-        'formtype' => 'textbox',
-        'valuetype' => 'int',
-        'default' => '4',
+        'formtype'    => 'textbox',
+        'valuetype'   => 'int',
+        'default'     => '4',
     ],
     [
-        'name' => 'can_send_mail',
-        'title' => '_MI_TAD_BOOKING_CAN_SEND_MAIL',
+        'name'        => 'can_send_mail',
+        'title'       => '_MI_TAD_BOOKING_CAN_SEND_MAIL',
         'description' => '_MI_TAD_BOOKING_CAN_SEND_MAIL_DESC',
-        'formtype' => 'yesno',
-        'valuetype' => 'int',
-        'default' => 1,
+        'formtype'    => 'yesno',
+        'valuetype'   => 'int',
+        'default'     => 1,
     ],
 ];

@@ -30,29 +30,45 @@ $uid           = Request::getInt('uid');
 $batch_booking = Request::getArray('batch_booking');
 
 /*-----------執行動作判斷區----------*/
+// 批次操作需檢查表單 token
+if (in_array($op, ['batch_update_booking_pass', 'batch_update_booking_deny', 'batch_delete_booking'], true)) {
+    Utility::xoops_security_check(__FILE__, __LINE__, "approval.php?item_id={$item_id}");
+    $batch_booking = clean_batch_booking($batch_booking);
+}
+
+// 單筆刪除、更新僅限管理員
+if (in_array($op, ['tad_booking_data_destroy', 'tad_booking_data_update'], true)) {
+    if (empty($_SESSION['tad_booking_adm'])) {
+        redirect_header("approval.php?item_id={$item_id}", 3, _MD_TADBOOKING_NO_PERMISSION);
+    }
+    if (!Tools::valid_date($booking_date)) {
+        redirect_header("approval.php?item_id={$item_id}", 3, _MD_TADBOOKING_INVALID_DATE);
+    }
+}
+
 switch ($op) {
 
     //批次通過
     case 'batch_update_booking_pass':
         batch_update_booking_status($batch_booking, 1);
-        header("location: {$_SERVER['PHP_SELF']}?item_id=$item_id");
+        header("location: approval.php?item_id=$item_id");
         exit;
     //批次不通過
     case 'batch_update_booking_deny':
         batch_update_booking_status($batch_booking, 0);
-        header("location: {$_SERVER['PHP_SELF']}?item_id=$item_id");
+        header("location: approval.php?item_id=$item_id");
         exit;
 
     //批次刪除
     case "batch_delete_booking":
         batch_delete_booking($batch_booking);
-        header("location: {$_SERVER['HTTP_REFERER']}");
+        header("location: approval.php?item_id=$item_id");
         exit;
 
     //刪除資料
     case 'tad_booking_data_destroy':
-        Tad_booking_data::destroy($booking_date, $booking_id, $section_id);
-        header("location: {$_SERVER['PHP_SELF']}?item_id=$item_id");
+        Tad_booking_data::destroy($booking_date, $section_id, $booking_id);
+        header("location: approval.php?item_id=$item_id");
         exit;
 
     //更新資料
@@ -62,7 +78,7 @@ switch ($op) {
         $where_arr['section_id']   = $section_id;
 
         Tad_booking_data::update($where_arr);
-        header("location: {$_SERVER['PHP_SELF']}?booking_date=$booking_date&booking_id=$booking_id&section_id=$section_id");
+        header("location: approval.php?booking_date=" . urlencode($booking_date) . "&booking_id=$booking_id&section_id=$section_id");
         exit;
 
     default:
@@ -101,6 +117,9 @@ switch ($op) {
 
         $SweetAlert = new SweetAlert();
         $SweetAlert->render("delete_booking", "ajax.php?op=delete_booking&", ['item_id', 'booking_date', 'section_id', 'booking_id', 'uid']);
+
+        //加入Token安全機制
+        Utility::token_form();
         $op = 'tad_booking_approval_index';
         break;
 }
@@ -113,10 +132,40 @@ require_once XOOPS_ROOT_PATH . '/footer.php';
 
 /*-----------功能函數區----------*/
 
+// 整理批次資料：item_id、section_id、booking_id 一律轉為整數，日期必須合法
+function clean_batch_booking($batch_booking_arr)
+{
+    $clean = [];
+    foreach ((array) $batch_booking_arr as $item_id => $item_booking) {
+        $item_id = (int) $item_id;
+        if ($item_id <= 0 || !is_array($item_booking)) {
+            continue;
+        }
+        foreach ($item_booking as $section_id => $section_booking) {
+            $section_id = (int) $section_id;
+            if ($section_id <= 0 || !is_array($section_booking)) {
+                continue;
+            }
+            foreach ($section_booking as $booking_id => $dates) {
+                $booking_id = (int) $booking_id;
+                if ($booking_id <= 0) {
+                    continue;
+                }
+                foreach ((array) $dates as $booking_date) {
+                    if (Tools::valid_date($booking_date)) {
+                        $clean[$item_id][$section_id][$booking_id][] = $booking_date;
+                    }
+                }
+            }
+        }
+    }
+    return $clean;
+}
+
 function batch_delete_booking($batch_booking_arr)
 {
     foreach ($batch_booking_arr as $item_id => $item_booking) {
-        if (in_array($item_id, Tools::can_approve()) || $_SESSION['tad_booking_adm']) {
+        if (in_array($item_id, Tools::can_approve()) || !empty($_SESSION['tad_booking_adm'])) {
             $booking_id_arr = array_unique(array_merge(...array_map('array_keys', $item_booking)));
             if ($booking_id_arr) {
                 $all_booking = Tad_booking::get_all(['`id` IN(' . implode(',', $booking_id_arr) . ')'], [], [], [], 'id');
@@ -129,19 +178,24 @@ function batch_delete_booking($batch_booking_arr)
                     $booking = $all_booking[$booking_id];
                     foreach ($dates as $booking_date) {
                         if ($section_id && $booking_date) {
+                            // 確認該筆預約確實屬於此項目，避免刪到其他項目的資料
+                            $data = Tad_booking_data::get(['booking_id' => $booking_id, 'booking_date' => $booking_date, 'section_id' => $section_id, 'item_id' => $item_id]);
+                            if (empty($data)) {
+                                continue;
+                            }
+
                             //取得用了該日期時段的uid
                             list($booking_arr, $ok_booking) = Tools::booking_arr($booking_date, $booking_date, $section_id);
-                            $del_waiting                    = $booking_arr[$booking_date][$section_id][$booking['uid']]['waiting'];
+                            $del_waiting                    = (int) $data['waiting'];
 
                             Tad_booking_data::destroy($booking_date, $section_id, $booking_id);
                             Tad_booking_week::destroy($section_id, $booking_id, $booking_date, $booking_date);
                             Tad_booking::destroy($booking_id, $booking_date);
 
-                            if (count($booking_arr) > 1) {
-                                foreach ($booking_arr[$booking_date][$section_id] as $uid => $booking) {
-                                    if ($booking['waiting'] > $del_waiting) {
-                                        $new_waiting = $booking['waiting'] - 1;
-                                        Tad_booking_data::update([$booking_date, $section_id, $booking_id], ['waiting' => $new_waiting]);
+                            if (!empty($booking_arr[$booking_date][$section_id])) {
+                                foreach ($booking_arr[$booking_date][$section_id] as $other) {
+                                    if ($other['waiting'] > $del_waiting) {
+                                        Tad_booking_data::update(['booking_id' => $other['booking_id'], 'booking_date' => $booking_date, 'section_id' => $section_id], ['waiting' => $other['waiting'] - 1]);
                                     }
                                 }
                             }
@@ -157,11 +211,11 @@ function batch_delete_booking($batch_booking_arr)
 function batch_update_booking_status($batch_booking_arr, $status)
 {
     if (!Tools::can_approve()) {
-        redirect_header($_SERVER['PHP_SELF'], 3, _MD_TADBOOKING_CANT_REVIEW);
+        redirect_header('approval.php', 3, _MD_TADBOOKING_CANT_REVIEW);
     }
 
     foreach ($batch_booking_arr as $item_id => $item_booking) {
-        if (in_array($item_id, Tools::can_approve()) || $_SESSION['tad_booking_adm']) {
+        if (in_array($item_id, Tools::can_approve()) || !empty($_SESSION['tad_booking_adm'])) {
             $item = Tad_booking_item::get(['id' => $item_id]);
             // 提取所有 section_id
             $section_id_arr = array_keys($item_booking);
@@ -187,7 +241,7 @@ function batch_update_booking_status($batch_booking_arr, $status)
                 foreach ($section_booking as $booking_id => $dates) {
                     $booking = $all_booking[$booking_id];
                     foreach ($dates as $booking_date) {
-                        Tad_booking_data::update(['booking_id' => $booking_id, 'booking_date' => $booking_date, 'section_id' => $section_id], ['status' => (int) $status, 'approver' => $_SESSION['now_user']['uid'], 'pass_date' => date('Y-m-d')]);
+                        Tad_booking_data::update(['booking_id' => $booking_id, 'booking_date' => $booking_date, 'section_id' => $section_id, 'item_id' => $item_id], ['status' => (int) $status, 'approver' => $_SESSION['now_user']['uid'], 'pass_date' => date('Y-m-d')]);
                         $email_arr[$booking['info']['email']]           = $booking['info']['name'];
                         $email_content_arr[$booking['info']['email']][] = sprintf(_MD_TADBOOKING_BATCH_APPROVE_ITEM, $booking['booking_time'], $item['title'], $booking_date, $section['title'], $status_text);
                     }
@@ -200,7 +254,7 @@ function batch_update_booking_status($batch_booking_arr, $status)
         $mail_title   = sprintf(_MD_TADBOOKING_BATCH_APPROVE_TITLE, $name, $item['title']);
         $mail_content = sprintf(_MD_TADBOOKING_BATCH_APPROVE_CONTENT, $item['title'], implode('', $email_content_arr[$email]), $item_id);
         if ($email) {
-            Tools::send_now($$email, $mail_title, $mail_content);
+            Tools::send_now($email, $mail_title, $mail_content);
         }
         foreach ($item['info'] as $approval) {
             if ($approval['email']) {

@@ -37,7 +37,7 @@ class Tad_booking_cate
 
         //刪除確認的JS
         $SweetAlert = new SweetAlert();
-        $SweetAlert->render('tad_booking_cate_destroy_func', "{$_SERVER['PHP_SELF']}?op=tad_booking_cate_destroy&id=", "id");
+        $SweetAlert->render('tad_booking_cate_destroy_func', "manager.php?op=tad_booking_cate_destroy&id=", "id");
 
         Utility::get_jquery(true);
         $xoTheme->addStylesheet('modules/tadtools/css/vtb.css');
@@ -149,7 +149,7 @@ class Tad_booking_cate
         }
 
         $SweetAlert = new SweetAlert();
-        $SweetAlert->render('tad_booking_cate_destroy_func', "{$_SERVER['PHP_SELF']}?op=tad_booking_cate_destroy&id=", "id");
+        $SweetAlert->render('tad_booking_cate_destroy_func', "manager.php?op=tad_booking_cate_destroy&id=", "id");
 
         if ($mode == "return") {
             return $all;
@@ -311,7 +311,7 @@ class Tad_booking_cate
 
         $and = '';
         if ($id) {
-            $and .= "and `id` = '$id'";
+            $and .= "and `id` = '" . (int) $id . "'";
         }
 
         $sql = "DELETE FROM `" . $xoopsDB->prefix("tad_booking_cate") . "`

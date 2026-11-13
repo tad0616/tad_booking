@@ -5,7 +5,7 @@
             <input type="text" id="startDate" name="startDate" class="Wdate form-control" style="width: 8rem;" onclick="WdatePicker({
                 onpicked: function(dp) {
                     calculateEndDate(dp.cal.getNewDateStr());
-                }})" required value="<{$start_date}>">
+                }})" required value="<{$start_date|escape}>">
             <div class="input-group-prepend input-group-addon">
                 <span class="input-group-text" aria-hidden="true"><{$smarty.const._MD_TADBOOKING_START}></span>
             </div>
@@ -14,7 +14,7 @@
     <div class="col-lg-auto">
         <div class="input-group">
             <label for="endDate" class="visually-hidden"><{$smarty.const._MD_TADBOOKING_END}></label>
-            <input type="text" id="endDate" name="endDate" class="Wdate form-control" style="width: 8rem;" onclick="WdatePicker({minDate:'#F{$dp.$D(\'startDate\')}'})" required value="<{$end_date}>" onchange="location.href='<{$smarty.server.PHP_SELF}>?start_date='+document.getElementById('startDate').value+'&end_date='+document.getElementById('endDate').value+'&item_id='+document.getElementById('item_id').value;">
+            <input type="text" id="endDate" name="endDate" class="Wdate form-control" style="width: 8rem;" onclick="WdatePicker({minDate:'#F{$dp.$D(\'startDate\')}'})" required value="<{$end_date|escape}>" onchange="location.href=location.pathname+'?start_date='+document.getElementById('startDate').value+'&end_date='+document.getElementById('endDate').value+'&item_id='+document.getElementById('item_id').value;">
             <div class="input-group-prepend input-group-addon">
                 <span class="input-group-text" aria-hidden="true"><{$smarty.const._MD_TADBOOKING_END}></span>
             </div>
@@ -114,7 +114,7 @@
         // 設定結束日期
         document.getElementById('endDate').value = endDateStr;
 
-        location.href='<{$smarty.server.PHP_SELF}>?start_date='+document.getElementById('startDate').value+'&end_date='+document.getElementById('endDate').value+'&item_id='+document.getElementById('item_id').value;
+        location.href=location.pathname+'?start_date='+document.getElementById('startDate').value+'&end_date='+document.getElementById('endDate').value+'&item_id='+document.getElementById('item_id').value;
     }
 
     function formatDate(date) {

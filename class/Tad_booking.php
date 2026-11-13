@@ -208,9 +208,10 @@ class Tad_booking
         if ($tad_booking_data_count == 0) {
             $and = '';
             if ($id) {
-                $and .= " AND `id` = '$id'";
+                $and .= " AND `id` = '" . (int) $id . "'";
             }
             if ($booking_date) {
+                $booking_date = $xoopsDB->escape($booking_date);
                 $and .= " AND `start_date` = '$booking_date' AND `end_date` = '$booking_date'";
             }
 

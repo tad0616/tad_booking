@@ -16,6 +16,7 @@
 
 <div id="pass" class="my-2"></div>
 <form action="approval.php" method="post" id="myForm" class="form-horizontal">
+    <{$token_form|default:''}>
     <div class="row my-3">
         <div class="col-auto"><{include file="$xoops_rootpath/modules/tad_booking/templates/sub_item_menu.tpl" item_id=$smarty.get.item_id|default:0}></div>
         <{if $item.id|default:false}>

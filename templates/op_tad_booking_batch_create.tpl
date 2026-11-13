@@ -1,8 +1,9 @@
 <form action="batch.php" method="post" id="myForm" class="form-horizontal">
+    <{$token_form|default:''}>
     <div class="row g-1 my-3">
         <div class="col-lg-auto">
             <div class="input-group">
-            <input type="text" id="startDate" name="start_date" class="form-control validate[required]" style="width: 8rem;" onclick="WdatePicker({minDate:'<{$minDate}>'<{if !$smarty.session.tad_booking_adm}>, maxDate:'<{$maxDate}>'<{/if}>})" required value="<{$start_date}>">
+            <input type="text" id="startDate" name="start_date" class="form-control validate[required]" style="width: 8rem;" onclick="WdatePicker({minDate:'<{$minDate}>'<{if !$smarty.session.tad_booking_adm}>, maxDate:'<{$maxDate}>'<{/if}>})" required value="<{$start_date|escape}>">
                 <div class="input-group-prepend input-group-addon">
                     <span class="input-group-text"><{$smarty.const._MD_TADBOOKING_START}></span>
                 </div>
@@ -10,7 +11,7 @@
         </div>
         <div class="col-lg-auto">
             <div class="input-group">
-                <input type="text" id="endDate" name="end_date" class="form-control validate[required]" style="width: 8rem;" onclick="WdatePicker({minDate:'#F{$dp.$D(\'startDate\')}'<{if !$smarty.session.tad_booking_adm}>, maxDate:'<{$maxDate}>'<{/if}>})" required value="<{$end_date}>" onchange="location.href='<{$smarty.server.PHP_SELF}>?start_date='+document.getElementById('startDate').value+'&end_date='+document.getElementById('endDate').value+'&item_id='+document.getElementById('item_id').value;">
+                <input type="text" id="endDate" name="end_date" class="form-control validate[required]" style="width: 8rem;" onclick="WdatePicker({minDate:'#F{$dp.$D(\'startDate\')}'<{if !$smarty.session.tad_booking_adm}>, maxDate:'<{$maxDate}>'<{/if}>})" required value="<{$end_date|escape}>" onchange="location.href=location.pathname+'?start_date='+document.getElementById('startDate').value+'&end_date='+document.getElementById('endDate').value+'&item_id='+document.getElementById('item_id').value;">
                 <div class="input-group-prepend input-group-addon">
                     <span class="input-group-text"><{$smarty.const._MD_TADBOOKING_END}></span>
                 </div>
@@ -21,7 +22,7 @@
             <{include file="$xoops_rootpath/modules/tad_booking/templates/sub_item_menu.tpl" item_id=$item.id|default:0 and_date=1}>
         </div>
         <div class="col-lg-3">
-            <input type="text" name="content" id="content" class="form-control validate[required]" value="<{$content|default:''}>" placeholder="<{$smarty.const._MD_TADBOOKING_CONTENT}>">
+            <input type="text" name="content" id="content" class="form-control validate[required]" value="<{$content|default:''|escape}>" placeholder="<{$smarty.const._MD_TADBOOKING_CONTENT}>">
         </div>
         <div class="col-lg-auto">
             <{if $act=="preview"}>

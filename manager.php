@@ -24,6 +24,12 @@ $cate_id    = Request::getInt('cate_id');
 $type       = Request::getString('type');
 $to_item_id = Request::getInt('to_item_id');
 
+// 以連結（GET）或 ajax 執行的異動操作無法帶 token，至少確認請求來自本站
+$referer_ops = ['tad_booking_cate_destroy', 'tad_booking_item_destroy', 'tad_booking_section_destroy', 'copy_time', 'import_time', 'tad_booking_item_update_sort'];
+if (in_array($op, $referer_ops, true) && !Tools::check_referer()) {
+    redirect_header('manager.php', 3, _MD_TADBOOKING_ILLEGAL_REQUEST);
+}
+
 /*-----------執行動作判斷區----------*/
 switch ($op) {
 
@@ -126,9 +132,9 @@ switch ($op) {
         header('HTTP/1.1 200 OK');
         $xoopsLogger->activated = false;
         $sort                   = 1;
-        foreach ($_POST['tr'] as $primary_keys) {
-            list($id) = explode('-', $primary_keys);
-            Tad_booking_item::update(['id' => $id], ['sort' => $sort]);
+        foreach (Request::getArray('tr', [], 'POST') as $primary_keys) {
+            list($id) = explode('-', (string) $primary_keys);
+            Tad_booking_item::update(['id' => (int) $id], ['sort' => $sort]);
             $sort++;
         }
         die(_TAD_SORTED . " (" . date("Y-m-d H:i:s") . ")");

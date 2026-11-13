@@ -28,6 +28,14 @@ $batch_booking = Request::getArray('batch_booking');
 $start_date    = Request::getString('start_date', date('Y-m-d'));
 $end_date      = Request::getString('end_date', Tools::end_date($xoopsModuleConfig['max_booking_week']));
 
+// 日期必須合法，避免 SQL 隱碼攻擊
+if (!Tools::valid_date($start_date)) {
+    $start_date = date('Y-m-d');
+}
+if (!Tools::valid_date($end_date)) {
+    $end_date = Tools::end_date($xoopsModuleConfig['max_booking_week']);
+}
+
 /*-----------執行動作判斷區----------*/
 switch ($op) {
 

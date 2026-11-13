@@ -141,7 +141,8 @@ class Tools
         $id   = (int) $id;
         $link = empty($link) ? $_SERVER['PHP_SELF'] : $link;
         $file = str_replace('\\', '/', $file);
-        if ($_SESSION['tad_booking_adm'] || ($other != '' && $_SESSION[$other]) || strpos($_SERVER['PHP_SELF'], '/admin/') !== false) {
+        // 不再以 PHP_SELF 判斷是否為後台（可被 PATH_INFO 偽造），後台的 admin/header.php 已設定 tad_booking_adm
+        if (!empty($_SESSION['tad_booking_adm']) || ($other != '' && !empty($_SESSION[$other]))) {
             if (!empty($id) && $_SESSION[$other]) {
                 if (in_array($id, $_SESSION[$other]) || $id == $_SESSION[$other]) {
                     return true;
@@ -152,6 +153,28 @@ class Tools
         } else {
             redirect_header($link, 3, "無操作權限 {$file} ($line)");
         }
+    }
+
+    // 檢查日期格式是否為 YYYY-MM-DD 且為合法日期
+    public static function valid_date($date = '')
+    {
+        if (!is_string($date) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+            return false;
+        }
+        list($y, $m, $d) = explode('-', $date);
+        return checkdate((int) $m, (int) $d, (int) $y);
+    }
+
+    // 檢查請求來源是否為本站（降低 CSRF 風險，用於無法帶 token 的 ajax 或連結操作）
+    public static function check_referer()
+    {
+        $referer = isset($_SERVER['HTTP_REFERER']) ? (string) $_SERVER['HTTP_REFERER'] : '';
+        if ($referer === '') {
+            return false;
+        }
+        $ref_host  = parse_url($referer, PHP_URL_HOST);
+        $site_host = parse_url(XOOPS_URL, PHP_URL_HOST);
+        return !empty($ref_host) && strtolower((string) $ref_host) === strtolower((string) $site_host);
     }
 
     //取得session
@@ -238,14 +261,21 @@ class Tools
     {
         global $xoopsDB;
 
-        $booking_arr = [];
+        $booking_arr = $ok_booking = [];
+        if (!self::valid_date($start_date) || !self::valid_date($end_date)) {
+            return [$booking_arr, $ok_booking];
+        }
+        $start_date = $xoopsDB->escape($start_date);
+        $end_date   = $xoopsDB->escape($end_date);
+
         //先抓核准通過的順位
         $sql = "SELECT a.`section_id`, a.`booking_date`, a.`waiting`, a.`status`, b.`id`, b.`uid`, b.`content`, b.`info` FROM `" . $xoopsDB->prefix('tad_booking_data') . "` AS a
         LEFT JOIN `" . $xoopsDB->prefix('tad_booking') . "` AS b ON a.`booking_id` = b.`id`
-        WHERE a.`booking_date` BETWEEN '{$start_date}' AND '{$end_date}' ORDER BY a.`waiting`";
+        WHERE a.`booking_date` BETWEEN '{$start_date}' AND '{$end_date}'";
         if (!empty($section_id)) {
-            $sql .= " AND a.`section_id` = '{$section_id}'";
+            $sql .= " AND a.`section_id` = '" . (int) $section_id . "'";
         }
+        $sql .= " ORDER BY a.`waiting`";
         $result = $xoopsDB->query($sql) or Utility::web_error($sql);
 
         while (list($section_id, $booking_date, $waiting, $status, $booking_id, $uid, $content, $info) = $xoopsDB->fetchRow($result)) {

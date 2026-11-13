@@ -33,9 +33,33 @@ $act                  = Request::getString('act');
 $content              = Request::getString('content');
 $booking_week_section = Request::getArray('booking_week_section');
 $approval             = Request::getString('approval');
+
+// 日期必須合法，否則改用預設值
+if (!Tools::valid_date($start_date)) {
+    $start_date = date('Y-m-d');
+}
+if (!Tools::valid_date($end_date)) {
+    $end_date = Tools::end_date($xoopsModuleConfig['max_booking_week']);
+}
 /*-----------執行動作判斷區----------*/
 switch ($op) {
     case 'tad_booking_batch_store':
+        //XOOPS表單安全檢查
+        Utility::xoops_security_check(__FILE__, __LINE__, "batch.php?item_id={$item_id}");
+
+        // 整理預約資料：星期、時段為整數，日期必須合法
+        $clean_week_section = [];
+        foreach ($booking_week_section as $w => $week_section_arr) {
+            foreach ((array) $week_section_arr as $s_id => $booking_date_arr) {
+                foreach ((array) $booking_date_arr as $b_date) {
+                    if (Tools::valid_date($b_date)) {
+                        $clean_week_section[(int) $w][(int) $s_id][] = $b_date;
+                    }
+                }
+            }
+        }
+        $booking_week_section = $clean_week_section;
+
         $now_user_name = empty($_SESSION['now_user']['name']) ? $_SESSION['now_user']['uname'] : $_SESSION['now_user']['name'];
         $booking_id    = Tad_booking::store(['start_date' => $start_date, 'end_date' => $end_date, 'content' => $content, 'info' => ['name' => $now_user_name, 'email' => $_SESSION['now_user']['email']], 'batch' => ['dates' => $booking_week_section, 'start_date' => $start_date, 'end_date' => $end_date]]);
 
@@ -93,6 +117,9 @@ switch ($op) {
         }
 
         $xoopsTpl->assign('act', $act);
+
+        //加入Token安全機制
+        Utility::token_form();
         break;
 }
 

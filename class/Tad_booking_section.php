@@ -1,6 +1,7 @@
 <?php
 namespace XoopsModules\Tad_booking;
 
+use Xmf\Request;
 use XoopsModules\Tadtools\Utility;
 use XoopsModules\Tad_booking\Tools;
 
@@ -106,7 +107,7 @@ class Tad_booking_section
         if (empty($data_arr)) {
             Utility::xoops_security_check();
             $data_arr = $_POST;
-            $week     = implode(',', $_POST['weeks']);
+            $week     = implode(',', array_map('intval', (array) Request::getArray('weeks', [], 'POST')));
         }
 
         foreach ($data_arr as $key => $value) {
@@ -200,7 +201,7 @@ class Tad_booking_section
 
         $and = '';
         if ($id) {
-            $and .= "and `id` = '$id'";
+            $and .= "and `id` = '" . (int) $id . "'";
         }
 
         $sql = "DELETE FROM `" . $xoopsDB->prefix("tad_booking_section") . "`
