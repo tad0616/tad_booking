@@ -186,8 +186,8 @@ class Tad_booking_item
         }
 
         if (in_array('booking_arr', $other_arr) || in_array('all', $other_arr)) {
-            if ($_REQUEST['start_date'] and $_REQUEST['end_date']) {
-                list($data['booking_arr'], $data['ok_booking']) = Tools::booking_arr($_REQUEST['start_date'], $_REQUEST['end_date']);
+            if (Request::getString('start_date') && Request::getString('end_date')) {
+                list($data['booking_arr'], $data['ok_booking']) = Tools::booking_arr(Request::getString('start_date'), Request::getString('end_date'));
             } else {
                 $data['booking_arr'] = $data['ok_booking'] = [];
             }

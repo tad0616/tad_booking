@@ -106,7 +106,7 @@ switch ($op) {
         $xoopsTpl->assign('cates', Tad_booking_cate::get_all(['enable' => 1], ['items'], [], ['sort' => 'ASC'], 'id'));
         if (!empty($item_id)) {
             $item_other_arr[] = 'sections';
-            if ($_REQUEST['start_date'] and $_REQUEST['end_date']) {
+            if (Request::getString('start_date') && Request::getString('end_date')) {
                 $item_other_arr[] = 'booking_arr';
             }
             $item = Tad_booking_item::get(['id' => $item_id], $item_other_arr);
