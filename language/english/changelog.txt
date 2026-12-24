@@ -1,4 +1,4 @@
-tad_booking 1.3-Stable (unreleased)
+tad_booking 1.3-Stable (released 2026-12-24)
  =================================================
  1. Attachments now use the new attachment tool, which requires TadTools 4.1.3 or later
  2. Fixed attached files of booking items that could not be downloaded
