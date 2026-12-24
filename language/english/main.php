@@ -120,3 +120,4 @@ define("_MD_TADBOOKING_NOT_AVAILABLE", "Not Available");
 define("_MD_TADBOOKING_ILLEGAL_REQUEST", "Illegal request source");
 define("_MD_TADBOOKING_NO_PERMISSION", "You do not have permission to operate this data");
 define("_MD_TADBOOKING_INVALID_DATE", "Invalid date format");
+define("_MD_TADBOOKING_NEED_TADTOOLS", "This feature requires TadTools 4.1.3 or later. Please upgrade the TadTools module first.");

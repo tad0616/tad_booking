@@ -121,3 +121,4 @@ define("_MD_TADBOOKING_NOT_AVAILABLE", "不可預約");
 define("_MD_TADBOOKING_ILLEGAL_REQUEST", "不合法的請求來源");
 define("_MD_TADBOOKING_NO_PERMISSION", "您沒有操作此筆資料的權限");
 define("_MD_TADBOOKING_INVALID_DATE", "日期格式錯誤");
+define("_MD_TADBOOKING_NEED_TADTOOLS", "此功能需要 TadTools 4.1.3 以上版本，請先升級 TadTools 模組。");

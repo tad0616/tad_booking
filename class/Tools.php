@@ -2,6 +2,7 @@
 namespace XoopsModules\Tad_booking;
 
 use Xmf\Request;
+use XoopsModules\Tadtools\TadFiles;
 use XoopsModules\Tadtools\Utility;
 use XoopsModules\Tadtools\Wcag;
 use XoopsModules\Tad_booking\Tad_booking_item;
@@ -11,6 +12,17 @@ use XoopsModules\Tad_booking\Tad_booking_item;
  */
 class Tools
 {
+    // 附件工具，前後台的檔案都從 index.php 下載；TadTools 版本不足時提示升級
+    public static function files()
+    {
+        if (!class_exists(TadFiles::class)) {
+            xoops_loadLanguage('main', 'tad_booking');
+            redirect_header(XOOPS_URL . '/', 5, _MD_TADBOOKING_NEED_TADTOOLS);
+        }
+
+        return TadFiles::module('tad_booking', downloadPage: XOOPS_URL . '/modules/tad_booking/index.php');
+    }
+
     // 變數過濾
     public static function filter($key, $value, $mode = "read", $filter_arr = [])
     {

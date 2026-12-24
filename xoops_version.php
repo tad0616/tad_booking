@@ -3,7 +3,7 @@ $modversion = [];
 
 //---模組基本資訊---//
 $modversion['name']        = _MI_TADBOOKING_NAME;
-$modversion['version']     = $_SESSION['xoops_version'] >= 20511 ? '1.2.0-Stable' : '1.2';
+$modversion['version']     = $_SESSION['xoops_version'] >= 20511 ? '1.3.0-Stable' : '1.3';
 $modversion['description'] = _MI_TADBOOKING_DESC;
 $modversion['author']      = _MI_TADBOOKING_AUTHOR;
 $modversion['credits']     = _MI_TADBOOKING_CREDITS;
@@ -19,8 +19,9 @@ $modversion['module_website_name'] = _MI_TADBOOKING_AUTHOR_WEB;
 $modversion['module_status']       = 'release';
 $modversion['author_website_url']  = 'https://www.tad0616.net';
 $modversion['author_website_name'] = _MI_TADBOOKING_AUTHOR_WEB;
-$modversion['min_php']             = '5.4';
-$modversion['min_xoops']           = '2.5';
+$modversion['min_php']             = '8.3';
+$modversion['min_xoops']           = '2.5.11';
+$modversion['min_tadtools']        = '4.1.3';
 
 //---paypal資訊---//
 $modversion['paypal'] = [

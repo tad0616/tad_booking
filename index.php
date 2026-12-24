@@ -23,9 +23,15 @@ $booking_id   = Request::getInt('booking_id');
 $section_id   = Request::getInt('section_id');
 $week         = Request::getInt('week');
 $uid          = Request::getInt('uid');
+$files_sn     = Request::getInt('files_sn');
 
 /*-----------執行動作判斷區----------*/
 switch ($op) {
+
+    //下載檔案
+    case 'tufdl':
+        Tools::files()->downloadOrRedirect($files_sn);
+        exit;
 
     default:
         $xoopsTpl->assign('cates', Tad_booking_cate::get_all(['enable' => 1], ['items'], [], ['sort' => 'ASC'], 'id'));

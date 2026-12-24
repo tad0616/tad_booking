@@ -7,7 +7,8 @@ use XoopsModules\Tadtools\CkEditor;
 use XoopsModules\Tadtools\FormValidator;
 use XoopsModules\Tadtools\My97DatePicker;
 use XoopsModules\Tadtools\SweetAlert;
-use XoopsModules\Tadtools\TadUpFiles;
+use XoopsModules\Tadtools\TadFiles;
+use XoopsModules\Tadtools\TadFiles\TadFilesException;
 use XoopsModules\Tadtools\Tmt;
 use XoopsModules\Tadtools\Utility;
 use XoopsModules\Tad_booking\Tad_booking_cate;
@@ -140,10 +141,8 @@ class Tad_booking_item
         $data   = $xoopsDB->fetchArray($result);
         $data   = Tools::filter_all_data($filter, $data, self::$filter_arr);
 
-        //上傳工具
-        $TadUpFiles = new TadUpFiles("tad_booking");
-        $TadUpFiles->set_col("tad_booking_item_id", $data['id']);
-        $data['files'] = $TadUpFiles->show_files('tad_booking_item_files', true, 'thumb', true, false, null, null, false);
+        //附件
+        $data['files'] = Tools::files()->item('tad_booking_item_id', $data['id'])->render('thumb', description: true);
 
         if ($data['info']) {
             foreach ($data['info'] as $approval_uid => $approver) {
@@ -252,13 +251,8 @@ class Tad_booking_item
         $xoopsTpl->assign("id_options", $id_options_array);
 
         //上傳表單
-        $TadUpFiles = new TadUpFiles("tad_booking");
-        $TadUpFiles->set_col("tad_booking_item_id", $id);
-        //$TadUpFiles->set_dir('subdir', "");
-        //$TadUpFiles->set_var("require", true);  //必填
-        //$TadUpFiles->set_var("show_tip", false); //不顯示提示
-        $tad_booking_item_files_create = $TadUpFiles->upform(true, "tad_booking_item_files", "");
-        $xoopsTpl->assign('tad_booking_item_files_create', $tad_booking_item_files_create);
+        $attachment = Tools::files()->item('tad_booking_item_id', $id);
+        $xoopsTpl->assign('tad_booking_item_files_create', $attachment->form('tad_booking_item_files'));
 
         //加入Token安全機制
         Utility::token_form();
@@ -347,12 +341,19 @@ class Tad_booking_item
         //取得最後新增資料的流水編號
         $id = $xoopsDB->getInsertId();
 
-        $TadUpFiles = new TadUpFiles("tad_booking");
-        $TadUpFiles->set_col("tad_booking_item_id", $id);
-        //$TadUpFiles->set_dir('subdir', "");
-        $TadUpFiles->upload_file('tad_booking_item_files', '', '', '', '', true, false);
         unset($_SESSION['tad_booking_cate_arr']);
+        self::save_files($id);
         return $id;
+    }
+
+    //儲存附件；有檔案不符規定時，其他檔案仍會存入，再回到項目頁說明原因
+    private static function save_files($id)
+    {
+        try {
+            Tools::files()->item('tad_booking_item_id', $id)->saveForm('tad_booking_item_files', description: '');
+        } catch (TadFilesException $e) {
+            redirect_header('manager.php?op=tad_booking_item_show&item_id=' . (int) $id, 5, TadFiles::escape($e->getMessage()));
+        }
     }
 
     //更新 tad_booking_item 某一筆資料 Tad_booking_item::update()
@@ -408,11 +409,11 @@ class Tad_booking_item
             WHERE 1 $and";
         }
         $xoopsDB->queryF($sql) or Utility::web_error($sql);
-        $TadUpFiles = new TadUpFiles("tad_booking");
-        $TadUpFiles->set_col("tad_booking_item_id", $id);
-        //$TadUpFiles->set_dir('subdir', "");
-        $TadUpFiles->upload_file('tad_booking_item_files', '', '', '', '', true, false);
         unset($_SESSION['tad_booking_cate_arr']);
+        //只有從編輯表單送出時才有附件（調整排序時沒有）
+        if (empty($data_arr)) {
+            self::save_files($where_arr['id']);
+        }
         return $where_arr['id'];
     }
 
@@ -435,9 +436,7 @@ class Tad_booking_item
         WHERE 1 $and";
         $xoopsDB->queryF($sql) or Utility::web_error($sql);
 
-        $TadUpFiles = new TadUpFiles("tad_booking");
-        $TadUpFiles->set_col("id", $id);
-        $TadUpFiles->del_files();
+        Tools::files()->item('tad_booking_item_id', (int) $id)->deleteAll(force: true);
         unset($_SESSION['tad_booking_cate_arr']);
     }
 

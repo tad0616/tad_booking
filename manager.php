@@ -78,8 +78,7 @@ switch ($op) {
 
     //下載檔案
     case 'tufdl':
-        $TadUpFiles = new TadUpFiles("tad_booking");
-        $TadUpFiles->add_file_counter($files_sn, false);
+        Tools::files()->downloadOrRedirect($files_sn);
         exit;
 
     //新增用表單
