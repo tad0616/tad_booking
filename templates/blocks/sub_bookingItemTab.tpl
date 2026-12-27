@@ -17,7 +17,7 @@
                             <{foreach from=$block.week_data.week_dates key=w item=date}>
                                 <{assign var="w" value="_MB_TADBOOKING_W`$w`"}>
                                 <th scope="col" class="text-center bg-light section-txt">
-                                    <div><{$date|substr:5:10}></div>
+                                    <div><{$date|regex_replace:'/^.{5}/':''}></div>
                                     <div><{$smarty.const.$w}></div>
                                 </th>
                             <{/foreach}>

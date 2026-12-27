@@ -1,6 +1,7 @@
 tad_booking 1.3.1-Stable (released 2026-12-27)
  =================================================
  1. Fixed an issue where the module falsely prompted to upgrade TadTools even when a newer version was already installed
+ 2. Fixed template compatibility with Smarty 4/5 by replacing substr with built-in modifiers
 
 tad_booking 1.3-Stable (released 2026-12-24)
  =================================================
