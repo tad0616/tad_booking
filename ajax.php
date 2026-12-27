@@ -9,6 +9,9 @@ use XoopsModules\Tad_booking\Tad_booking_week;
 use XoopsModules\Tad_booking\Tools;
 
 require_once dirname(dirname(__DIR__)) . '/mainfile.php';
+if (!class_exists('XoopsModules\Tadtools\Utility')) {
+    require XOOPS_ROOT_PATH . '/modules/tadtools/preloads/autoloader.php';
+}
 if (!class_exists('XoopsModules\Tad_booking\Tad_booking')) {
     require XOOPS_ROOT_PATH . '/modules/tad_booking/preloads/autoloader.php';
 }

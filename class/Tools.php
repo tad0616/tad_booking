@@ -16,6 +16,13 @@ class Tools
     public static function files()
     {
         if (!class_exists(TadFiles::class)) {
+            $autoloader = XOOPS_ROOT_PATH . '/modules/tadtools/preloads/autoloader.php';
+            if (is_file($autoloader)) {
+                require $autoloader;
+            }
+        }
+
+        if (!class_exists(TadFiles::class)) {
             xoops_loadLanguage('main', 'tad_booking');
             redirect_header(XOOPS_URL . '/', 5, _MD_TADBOOKING_NEED_TADTOOLS);
         }

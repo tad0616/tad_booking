@@ -1,6 +1,9 @@
 <?php
 
 use XoopsModules\Tad_booking\Tools;
+if (!class_exists('XoopsModules\Tadtools\Utility')) {
+    require XOOPS_ROOT_PATH . '/modules/tadtools/preloads/autoloader.php';
+}
 if (!class_exists('XoopsModules\Tad_booking\Tools')) {
     require XOOPS_ROOT_PATH . '/modules/tad_booking/preloads/autoloader.php';
 }
