@@ -3,7 +3,7 @@ $modversion = [];
 
 //---模組基本資訊---//
 $modversion['name']        = _MI_TADBOOKING_NAME;
-$modversion['version']     = $_SESSION['xoops_version'] >= 20511 ? '1.3.2-Stable' : '1.32';
+$modversion['version']     = $_SESSION['xoops_version'] >= 20511 ? '1.3.1-Stable' : '1.31';
 $modversion['description'] = _MI_TADBOOKING_DESC;
 $modversion['author']      = _MI_TADBOOKING_AUTHOR;
 $modversion['credits']     = _MI_TADBOOKING_CREDITS;
@@ -13,8 +13,9 @@ $modversion['image']       = "images/logo.png";
 $modversion['dirname']     = basename(__DIR__);
 
 //---模組狀態資訊---//
-$modversion['release_date']        = '2026-12-27'; // release: 2026-12-27 v1.3.1-Stable (Smarty 4/5)
+$modversion['release_date']        = '2026-12-28'; // release: 2026-12-28 v1.31
 $modversion['module_website_url']  = 'https://www.tad0616.net';
+$modversion['module_github_repository'] = 'tad0616/' . basename(__DIR__);
 $modversion['module_website_name'] = _MI_TADBOOKING_AUTHOR_WEB;
 $modversion['module_status']       = 'release';
 $modversion['author_website_url']  = 'https://www.tad0616.net';
