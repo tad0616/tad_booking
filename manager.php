@@ -119,13 +119,13 @@ switch ($op) {
     case "copy_time":
         copy_time($item_id, $to_item_id);
         header("location: {$_SERVER['PHP_SELF']}?op=tad_booking_item_show&item_id={$to_item_id}");
-        break;
+        exit;
 
     case "import_time":
         import_time($item_id, $type);
         header("location: {$_SERVER['PHP_SELF']}?op=tad_booking_item_show&item_id={$item_id}");
         // header("location: {$_SERVER['PHP_SELF']}?op=list_tad_booking_section&item_id={$item_id}");
-        break;
+        exit;
 
     case 'tad_booking_item_update_sort':
         header('HTTP/1.1 200 OK');
