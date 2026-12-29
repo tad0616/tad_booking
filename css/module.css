@@ -1,3 +1,8 @@
+/* 換週連結帶有錨點，平滑捲動期間按鈕會移位導致點擊失效，故改為直接跳轉 */
+html:root {
+  scroll-behavior: auto;
+}
+
 .c {
   text-align: center;
   vertical-align: middle !important;

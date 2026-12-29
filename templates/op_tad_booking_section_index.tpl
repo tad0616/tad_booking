@@ -11,7 +11,7 @@
 <{$Bootstrap3EditableCode}>
 <div class="row my-3 mx-auto" id="booking_bar">
     <{if $item.id|default:false}>
-        <div class="col-3 text-right text-end"><a href="index.php?item_id=<{$item.id}>&date=<{$item.prev_week_start}><{if $theme_name!='school2019'}>#xoops_contents<{/if}>" class="btn btn-success" aria-label="<{$smarty.const._MD_TADBOOKING_PREVIOUS_WEEK}>"><i class="fa-solid fa-circle-chevron-left" aria-hidden="true"></i> <{$smarty.const._MD_TADBOOKING_PREVIOUS_WEEK}></a></div>
+        <div class="col-3 text-right text-end"><a href="index.php?item_id=<{$item.id}>&amp;date=<{$item.prev_week_start}>" class="btn btn-success" aria-label="<{$smarty.const._MD_TADBOOKING_PREVIOUS_WEEK}>"><i class="fa-solid fa-circle-chevron-left" aria-hidden="true"></i> <{$smarty.const._MD_TADBOOKING_PREVIOUS_WEEK}></a></div>
     <{/if}>
 
     <div class="<{if $item.id|default:false}>col-6<{else}>col-xs-12 col-sm-6 col-md-6 col-lg-6 mx-auto<{/if}>">
@@ -19,9 +19,35 @@
     </div>
 
     <{if $item.id|default:false}>
-        <div class="col-3"><a href="index.php?item_id=<{$item.id}>&date=<{$item.next_week_start}><{if $theme_name!='school2019'}>#xoops_contents<{/if}>" class="btn btn-success <{if $end_date_ts < $item.next_week_start_ts && !$smarty.session.tad_booking_adm}>disabled<{/if}>" aria-label="<{$smarty.const._MD_TADBOOKING_NEXT_WEEK}>"><{$smarty.const._MD_TADBOOKING_NEXT_WEEK}> <i class="fa-solid fa-circle-chevron-right" aria-hidden="true"></i></a></div>
+        <div class="col-3"><a href="index.php?item_id=<{$item.id}>&amp;date=<{$item.next_week_start}>" class="btn btn-success <{if $end_date_ts < $item.next_week_start_ts && !$smarty.session.tad_booking_adm}>disabled<{/if}>" aria-label="<{$smarty.const._MD_TADBOOKING_NEXT_WEEK}>"><{$smarty.const._MD_TADBOOKING_NEXT_WEEK}> <i class="fa-solid fa-circle-chevron-right" aria-hidden="true"></i></a></div>
     <{/if}>
 </div>
+<{if $item.id|default:false && $theme_name|default:'' != 'school2019'}>
+<script type="text/javascript">
+    // 換週連結不附加 #xoops_contents，避免被平滑捲動外掛攔截而不換頁；改於換週載入後自動定位到內容區
+    (function () {
+        if (!new URLSearchParams(window.location.search).has('date') || window.location.hash) {
+            return;
+        }
+        var scrollToContents = function () {
+            var target = document.getElementById('xoops_contents');
+            if (!target) {
+                return;
+            }
+            try {
+                target.scrollIntoView({ behavior: 'instant', block: 'start' });
+            } catch (err) {
+                target.scrollIntoView(true);
+            }
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', scrollToContents);
+        } else {
+            scrollToContents();
+        }
+    })();
+</script>
+<{/if}>
 
 <{if $item.id|default:false}>
     <div class="alert alert-info">
@@ -44,7 +70,7 @@
             <tr>
                 <th class="text-center"><{$smarty.const._MD_TADBOOKING_SECTION}></th>
                 <{foreach from=$item.week_dates key=w item=date}>
-                <th class="text-center"><{$date|date_format:'%-m/%-d'}> (<{$item.chinese_week.$w}>)</th>
+                <th class="text-center"><{$date|date_format:'n/j'}> (<{$item.chinese_week.$w}>)</th>
                 <{/foreach}>
             </tr>
         </thead>
@@ -56,11 +82,6 @@
                 </td>
                 <{foreach from=$item.week_dates key=w item=date}>
                     <{assign var='ok_booking' value=$item.ok_booking.$date.$section_id}>
-                    <{if $item.booking_arr.$date.$section_id}>
-                        <{assign var="uid_arr" value=$item.booking_arr.$date.$section_id|array_keys}>
-                    <{else}>
-                        <{assign var="uid_arr" value=[]}>
-                    <{/if}>
                     <td class="text-center">
                         <div id="submit<{$section_id}>_<{$w}>">
                             <{if $w|in_array:$section.week_arr && $date|strtotime >= $item.today}>
@@ -90,7 +111,7 @@
                                 <{elseif $smarty.session.now_user.uid}>
                                     <{assign var='my_uid' value=$smarty.session.now_user.uid}>
                                     <{assign var='my_booking' value=$item.booking_arr.$date.$section_id.$my_uid}>
-                                    <{if $uid_arr && $smarty.session.now_user.uid|in_array:$uid_arr}>
+                                    <{if isset($item.booking_arr.$date.$section_id.$my_uid)}>
                                         <span class="approving"><{$smarty.const._MD_TADBOOKING_APPROVING}></span>
                                         <a href="javascript:delete_booking('<{$item.id}>', '<{$date}>', <{$section_id}>, '<{$my_booking.booking_id}>', '<{$my_uid}>');" style='color:#D44950;' aria-label="<{$smarty.const._TAD_DEL}>" ><i class='fa fa-times' aria-hidden="true"></i></a>
 

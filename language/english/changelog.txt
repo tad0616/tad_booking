@@ -3,6 +3,9 @@ tad_booking 1.3.1-Stable (released 2026-12-28)
  1. Fixed an issue where the module falsely prompted to upgrade TadTools even when a newer version was already installed
  2. Fixed template compatibility with Smarty 4/5 by replacing substr with built-in modifiers
 3. Fix XOOPS 2.7.7 autoloader compatibility for module and tadtools classes
+4. Fixed blank dates in the booking table on Windows servers, which made switching weeks appear to do nothing
+5. Fixed Previous/Next week buttons sometimes not responding when clicked right after switching weeks
+6. Fixed Previous/Next week buttons not switching pages on sites that use a smooth-scroll script
 
 tad_booking 1.3-Stable (released 2026-12-24)
  =================================================
