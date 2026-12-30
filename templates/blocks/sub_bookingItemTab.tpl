@@ -6,6 +6,7 @@
     </ul>
     <div class="resp-tabs-container item_tab_child">
         <{foreach from=$cate.items item=item}>
+            <{assign var="item_id" value=$item.id}>
             <div class="table-responsive">
                 <table class="table table-sm table-striped table-hover table-bordered">
                     <thead>
@@ -57,6 +58,11 @@
                                                         <{/if}>
                                                     </div>
                                                 <{/foreach}>
+                                            <{elseif $date|strtotime > $smarty.now && empty($block.open_dates.$item_id.$date)}>
+                                                <span class="text-danger" title="<{$smarty.const._MB_TADBOOKING_NOT_AVAILABLE}>">
+                                                    <i class="fa fa-times" aria-hidden="true"></i>
+                                                    <span class="sr-only"><{$smarty.const._MB_TADBOOKING_NOT_AVAILABLE}></span>
+                                                </span>
                                             <{elseif $date|strtotime > $smarty.now}>
                                                 <span style="color: #637a85;">
                                                     <i class="fa-thin fa-circle-check"></i>

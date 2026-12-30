@@ -31,7 +31,6 @@ $booking_id   = Request::getInt('booking_id');
 $section_id   = Request::getInt('section_id');
 $uid          = Request::getInt('uid');
 $status       = Request::getInt('status');
-$end_date_ts  = Request::getInt('end_date_ts');
 
 $is_adm = !empty($_SESSION['tad_booking_adm']);
 
@@ -49,7 +48,7 @@ if (Tools::can_booking() || Tools::can_approve() || $is_adm) {
     switch ($op) {
 
         case "single_insert_booking":
-            single_insert_booking($booking_date, $section_id, $week, $item_id, $end_date_ts);
+            single_insert_booking($booking_date, $section_id, $item_id);
             exit;
 
         case "delete_booking":
@@ -132,22 +131,38 @@ function update_booking_status($item_id, $booking_date, $booking_id, $section_id
     die('1');
 }
 
-function single_insert_booking($booking_date, $section_id, $week, $item_id, $end_date_ts)
+function single_insert_booking($booking_date, $section_id, $item_id)
 {
+    global $xoopsModuleConfig;
+
     // die('抱歉，測試中');
-    if ($end_date_ts < strtotime($booking_date) && empty($_SESSION['tad_booking_adm'])) {
+    // 可預約範圍由伺服器端計算，不信任前端傳來的期限
+    $max_date = Tools::end_date($xoopsModuleConfig['max_booking_week']);
+    if (empty($_SESSION['tad_booking_adm']) && ($booking_date < date('Y-m-d') || $booking_date > $max_date)) {
         die(_MD_TADBOOKING_NON_RESERVABLE_DATE);
     }
 
     // 確認時段確實屬於該項目
-    $section = Tad_booking_section::get(['id' => $section_id]);
+    $section = Tad_booking_section::get(['id' => $section_id], ['week_arr']);
     if (empty($section) || (int) $section['item_id'] !== (int) $item_id) {
         die(_MD_TADBOOKING_NO_PERMISSION);
     }
+
+    // 時段當天必須開放，星期由日期推算，不信任前端傳來的值
+    $week = (int) date('w', strtotime($booking_date));
+    if (!in_array($week, $section['week_arr'])) {
+        die(_MD_TADBOOKING_NON_RESERVABLE_DATE);
+    }
+
+    // 項目不可借，或不在啟用期間內，一律不可預約（含管理員）
+    $item = Tad_booking_item::get(['id' => $item_id]);
+    if (!Tad_booking_item::is_open_on($item, $booking_date)) {
+        die(_MD_TADBOOKING_NON_RESERVABLE_DATE);
+    }
+
     $booking_id = Tad_booking::store(['start_date' => $booking_date, 'end_date' => $booking_date, 'content' => _MD_TADBOOKING_PERSONAL_BOOKING]);
 
     Tad_booking_week::store(['booking_id' => $booking_id, 'section_id' => $section_id, 'week' => $week, 'start_date' => $booking_date, 'end_date' => $booking_date]);
-    $item      = Tad_booking_item::get(['id' => $item_id]);
     $status    = empty($item['approval']) ? 1 : 0;
     $pass_date = empty($item['approval']) ? date('Y-m-d') : '0000-00-00';
     $waiting   = Tad_booking_data::max_waiting($section_id, $booking_date);

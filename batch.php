@@ -73,6 +73,10 @@ switch ($op) {
                     if ($b_date < $start_date || $b_date > $end_date) {
                         continue;
                     }
+                    // 項目不可借，或不在啟用期間內，一律不可預約（含管理員）
+                    if (!Tad_booking_item::is_open_on($item, $b_date)) {
+                        continue;
+                    }
                     if (!$is_adm && ($b_date < $min_date || $b_date > $max_date)) {
                         continue;
                     }
@@ -115,6 +119,12 @@ switch ($op) {
             // $item['booking_arr'] 是該週預約...先註解掉，不然無法批次預約
             // if (!empty($item['booking_arr'])) {
             $my_batch_booking = Tools::findDatesByDaysOfWeekGrouped($start_date, $end_date, array_keys($week_section_id));
+            // 預覽時排除項目不可借的日期
+            foreach ($my_batch_booking as $w => $dates) {
+                $my_batch_booking[$w] = array_filter($dates, function ($date) use ($item) {
+                    return Tad_booking_item::is_open_on($item, $date);
+                });
+            }
             foreach ($item['booking_arr'] as $booking_date => $booking_arr) {
                 $w = date("w", strtotime($booking_date));
                 foreach ($booking_arr as $section_id => $uid_booking_arr) {

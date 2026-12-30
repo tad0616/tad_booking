@@ -1,6 +1,10 @@
 tad_booking 1.4-Stable (released 2026-12-30)
  =================================================
  1. Added booking list export: administrators can choose a date range on the booking page and venue to get an Excel file with filters, an approval status dropdown and automatic totals (requires the tad_base module)
+ 2. Fixed venues still being bookable after their end date (or before their start date), including in batch booking
+ 3. Fixed regular users being able to book past dates or dates beyond the allowed number of weeks by tampering with request parameters
+ 4. Fixed closed periods and unavailable venues being bookable by tampering with request parameters
+ 5. Fixed the weekly booking block still showing venues as available after their end date
 
 tad_booking 1.3.1-Stable (released 2026-12-29)
  =================================================

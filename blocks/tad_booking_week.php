@@ -9,6 +9,7 @@ if (!class_exists('XoopsModules\Tadtools\Utility')) {
 }
 
 use XoopsModules\Tad_booking\Tad_booking_cate;
+use XoopsModules\Tad_booking\Tad_booking_item;
 use XoopsModules\Tad_booking\Tools;
 
 if (!class_exists('XoopsModules\Tad_booking\Tad_booking_cate')) {
@@ -57,6 +58,21 @@ function tad_booking_week($options)
 
     // Utility::dd($block['week_data']);
     list($block['booking_arr'], $block['ok_booking']) = Tools::booking_arr($block['week_data']['week_dates'][0], $block['week_data']['week_dates'][6], '', 'waiting');
+
+    // 標記該週每一天各項目是否可借；項目清單存在 session，啟用期間須另外讀取，才會是最新設定
+    $item_ids = [];
+    foreach ((array) $block['cate_arr'] as $cate) {
+        $item_ids = array_merge($item_ids, array_map('intval', array_column((array) ($cate['items'] ?? []), 'id')));
+    }
+    $block['open_dates'] = [];
+    if (!empty($item_ids)) {
+        $items = Tad_booking_item::get_all(['`id` IN(' . implode(',', $item_ids) . ')'], [], ['id', 'start', 'end', 'enable', 'approval'], [], 'id');
+        foreach ($items as $item_id => $item) {
+            foreach ($block['week_data']['week_dates'] as $date) {
+                $block['open_dates'][$item_id][$date] = Tad_booking_item::is_open_on($item, $date);
+            }
+        }
+    }
 
     $block['randStr']   = $randStr;
     $block['font_size'] = $options[1] ? $options[1] : '0.8';

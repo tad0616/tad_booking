@@ -180,6 +180,11 @@ class Tad_booking_item
                 $data[$key] = $value;
             }
 
+            // 標記該週每一天項目是否可借
+            foreach ($data['week_dates'] as $date) {
+                $data['open_dates'][$date] = self::is_open_on($data, $date);
+            }
+
             // 找出該週的預約
             list($data['booking_arr'], $data['ok_booking']) = Tools::booking_arr($data['week_dates'][0], $data['week_dates'][6]);
         }
@@ -202,6 +207,23 @@ class Tad_booking_item
         } else {
             return $data;
         }
+    }
+
+    // 檢查項目在指定日期是否可借：項目須為可借，且日期在啟用期間內（含啟用日與停用日當天，停用日未填表示無期限）
+    public static function is_open_on($item, $date)
+    {
+        if (empty($item['enable'])) {
+            return false;
+        }
+
+        $start = (string) ($item['start'] ?? '');
+        $end   = (string) ($item['end'] ?? '');
+
+        if ($start !== '' && $start !== '0000-00-00' && $date < $start) {
+            return false;
+        }
+
+        return $end === '' || $end === '0000-00-00' || $date <= $end;
     }
 
     //tad_booking_item 編輯表單

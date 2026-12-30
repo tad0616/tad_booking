@@ -1,6 +1,6 @@
 <script type='text/javascript'>
     function single_insert_booking(wk,section_id,booking_date,item_id){
-      $.post('ajax.php', {op: 'single_insert_booking', section_id: section_id, booking_date: booking_date, item_id: item_id, week: wk ,end_date_ts: <{$end_date_ts}>},
+      $.post('ajax.php', {op: 'single_insert_booking', section_id: section_id, booking_date: booking_date, item_id: item_id, week: wk},
       function(data) {
         $('#submit'+section_id+'_'+wk).html(data).css('color','#000000');
         $(".editable").editable({ url: "ajax.php" });
@@ -131,7 +131,14 @@
                                         </div>
 
                                     <{else}>
-                                        <button type="button" class="btn btn-info <{if $end_date_ts < $date|strtotime && !$smarty.session.tad_booking_adm}>disabled<{/if}>"  onclick="single_insert_booking('<{$w}>' , '<{$section.id}>','<{$date}>','<{$item.id}>')" aria-label="<{$smarty.const._MD_TADBOOKING_BOOKING_ITEM|sprintf:$section.title}>"><i class="fa fa-pencil" aria-hidden="true"></i></button>
+                                        <{if $item.open_dates.$date}>
+                                            <button type="button" class="btn btn-info <{if $end_date_ts < $date|strtotime && !$smarty.session.tad_booking_adm}>disabled<{/if}>"  onclick="single_insert_booking('<{$w}>' , '<{$section.id}>','<{$date}>','<{$item.id}>')" aria-label="<{$smarty.const._MD_TADBOOKING_BOOKING_ITEM|sprintf:$section.title}>"><i class="fa fa-pencil" aria-hidden="true"></i></button>
+                                        <{else}>
+                                            <span class="text-danger" title="<{$smarty.const._MD_TADBOOKING_NOT_AVAILABLE}>">
+                                                <i class="fa fa-times" aria-hidden="true"></i>
+                                                <span class="sr-only"><{$smarty.const._MD_TADBOOKING_NOT_AVAILABLE}></span>
+                                            </span>
+                                        <{/if}>
                                         <{foreach from=$item.booking_arr.$date.$section_id key=uid item=booking}>
                                             <div class="status-0"><{$booking.waiting}>-<{$booking.info.name}> (<{if $booking.status}><{$smarty.const._MD_TADBOOKING_PASS}><{else}><{$smarty.const._MD_TADBOOKING_APPROVING}><{/if}>)</div>
                                         <{/foreach}>
@@ -140,6 +147,11 @@
                                 <{elseif isset($item.booking_arr.$date.$section_id)}>
                                     <{assign var='wait_count' value=$item.booking_arr.$date.$section_id|@count}>
                                     <div style="color: gray;"><i class="fa-regular fa-hourglass-half"></i> <{$smarty.const._MD_TADBOOKING_WAIT_APPROVING|sprintf:$wait_count}></div>
+                                <{elseif !$item.open_dates.$date}>
+                                    <span class="text-danger" title="<{$smarty.const._MD_TADBOOKING_NOT_AVAILABLE}>">
+                                        <i class="fa fa-times" aria-hidden="true"></i>
+                                        <span class="sr-only"><{$smarty.const._MD_TADBOOKING_NOT_AVAILABLE}></span>
+                                    </span>
                                 <{/if}>
 
                             <{else}>
