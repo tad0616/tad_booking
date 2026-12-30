@@ -6,6 +6,7 @@ use XoopsModules\Tadtools\BootstrapTable;
 use XoopsModules\Tadtools\SweetAlert;
 use XoopsModules\Tadtools\Utility;
 use XoopsModules\Tad_booking\Tad_booking_cate;
+use XoopsModules\Tad_booking\Tad_booking_export;
 use XoopsModules\Tad_booking\Tad_booking_item;
 use XoopsModules\Tad_booking\Tools;
 
@@ -39,6 +40,7 @@ switch ($op) {
             $item = Tad_booking_item::get(['id' => $item_id], ['sections', 'week_dates']);
             Utility::test($item, 'item', 'dd');
             $xoopsTpl->assign('item', $item);
+            $xoopsTpl->assign('has_tad_base', Tad_booking_export::has_tad_base());
         }
         BootstrapTable::render();
         $Bootstrap3Editable     = new Bootstrap3Editable();

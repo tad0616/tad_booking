@@ -65,6 +65,9 @@
         </ol>
     </div>
 
+    <{* 匯出預約清單，日期預設為目前顯示的這一週 *}>
+    <{include file="$xoops_rootpath/modules/tad_booking/templates/sub_export_form.tpl" export_item_id=$item.id start_date=$item.week_dates.0 end_date=$item.week_dates.6}>
+
     <table id="booking-table" data-classes="table table-hover table-bordered mt-4" data-pagination="false" data-search="false" data-show-refresh="false" data-toggle="table" data-mobile-responsive="true" data-header-style="headerStyle">
         <thead>
             <tr>

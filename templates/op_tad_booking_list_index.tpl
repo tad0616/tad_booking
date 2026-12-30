@@ -36,8 +36,6 @@
     <{/if}>
 </div>
 
-<{include file="$xoops_rootpath/modules/tad_booking/templates/sub_export_form.tpl" export_item_id=$item.id|default:0}>
-
 <{if $booking_data_arr}>
     <table data-toggle="table" data-pagination="false" data-mobile-responsive="true" class="mb-3">
         <thead>

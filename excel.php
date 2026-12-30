@@ -16,11 +16,11 @@ $item_id    = Request::getInt('item_id');
 $start_date = Request::getString('start_date');
 $end_date   = Request::getString('end_date');
 
-$back = 'list.php';
+$back = "index.php?item_id={$item_id}";
 if (!Tools::valid_date($start_date) || !Tools::valid_date($end_date)) {
     redirect_header($back, 3, _MD_TADBOOKING_INVALID_DATE);
 }
-$back .= "?item_id={$item_id}&start_date={$start_date}&end_date={$end_date}";
+$back .= "&date={$start_date}";
 if ($start_date > $end_date) {
     redirect_header($back, 3, _MD_TADBOOKING_EXPORT_DATE_ERROR);
 }

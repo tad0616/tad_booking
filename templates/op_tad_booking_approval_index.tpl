@@ -14,8 +14,6 @@
     }
 </script>
 
-<{include file="$xoops_rootpath/modules/tad_booking/templates/sub_export_form.tpl" export_item_id=$item.id|default:0}>
-
 <div id="pass" class="my-2"></div>
 <form action="approval.php" method="post" id="myForm" class="form-horizontal">
     <{$token_form|default:''}>

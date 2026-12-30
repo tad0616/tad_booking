@@ -7,7 +7,6 @@ use XoopsModules\Tadtools\Utility;
 use XoopsModules\Tad_booking\Tad_booking;
 use XoopsModules\Tad_booking\Tad_booking_cate;
 use XoopsModules\Tad_booking\Tad_booking_data;
-use XoopsModules\Tad_booking\Tad_booking_export;
 use XoopsModules\Tad_booking\Tad_booking_item;
 use XoopsModules\Tad_booking\Tad_booking_section;
 use XoopsModules\Tad_booking\Tad_booking_week;
@@ -114,10 +113,6 @@ switch ($op) {
             $xoopsTpl->assign('items', $items);
 
         }
-        // 匯出表單的預設日期範圍
-        $xoopsTpl->assign('start_date', date('Y-m-d'));
-        $xoopsTpl->assign('end_date', Tools::end_date($xoopsModuleConfig['max_booking_week']));
-        $xoopsTpl->assign('has_tad_base', Tad_booking_export::has_tad_base());
         $BootstrapTable = BootstrapTable::render();
 
         $SweetAlert = new SweetAlert();
