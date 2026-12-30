@@ -113,6 +113,9 @@ switch ($op) {
             $xoopsTpl->assign('items', $items);
 
         }
+        // 匯出表單的預設日期範圍
+        $xoopsTpl->assign('start_date', date('Y-m-d'));
+        $xoopsTpl->assign('end_date', Tools::end_date($xoopsModuleConfig['max_booking_week']));
         $BootstrapTable = BootstrapTable::render();
 
         $SweetAlert = new SweetAlert();
