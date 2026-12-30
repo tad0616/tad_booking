@@ -145,6 +145,6 @@ define('_MD_TADBOOKING_EXPORT_STAT_BY_DATE', 'Bookings by date');
 define('_MD_TADBOOKING_EXPORT_STAT_COUNT', 'Bookings');
 define('_MD_TADBOOKING_EXPORT_STAT_PERCENT', 'Percentage');
 define('_MD_TADBOOKING_EXPORT_CHART_TITLE', 'Bookings by date');
-define('_MD_TADBOOKING_EXPORT_NO_PERMISSION', 'You do not have permission to export the booking list');
+define('_MD_TADBOOKING_EXPORT_NO_PERMISSION', 'Only administrators can export the booking list');
 define('_MD_TADBOOKING_EXPORT_DATE_ERROR', 'End date cannot be earlier than start date');
-define('_MD_TADBOOKING_NEED_TAD_BASE', 'Exporting to Excel requires the tad_base module. Please install tad_base first and try again.');
+define('_MD_TADBOOKING_NEED_TAD_BASE', 'The tad_base module is not installed. Please install it to use the booking list export.');

@@ -146,6 +146,6 @@ define('_MD_TADBOOKING_EXPORT_STAT_BY_DATE', '依日期統計預約節次');
 define('_MD_TADBOOKING_EXPORT_STAT_COUNT', '預約筆數');
 define('_MD_TADBOOKING_EXPORT_STAT_PERCENT', '佔比');
 define('_MD_TADBOOKING_EXPORT_CHART_TITLE', '各日期預約節次統計');
-define('_MD_TADBOOKING_EXPORT_NO_PERMISSION', '您沒有匯出預約清單的權限');
+define('_MD_TADBOOKING_EXPORT_NO_PERMISSION', '只有管理員可以匯出預約清單');
 define('_MD_TADBOOKING_EXPORT_DATE_ERROR', '結束日期不可早於開始日期');
-define('_MD_TADBOOKING_NEED_TAD_BASE', '匯出 Excel 需要 tad_base 模組，請先安裝 tad_base 後再試');
+define('_MD_TADBOOKING_NEED_TAD_BASE', '網站尚未安裝 tad_base 模組，請先安裝，才能使用匯出預約清單功能');

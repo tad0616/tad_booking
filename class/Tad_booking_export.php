@@ -26,9 +26,15 @@ class Tad_booking_export
 {
     const FONT      = 'Microsoft JhengHei';
     const FIRST_ROW = 4; // 清單第一筆資料所在列
+    const AUTOLOAD  = '/modules/tad_base/vendor/autoload.php';
 
-    // 取得目前使用者可匯出的預約（未經 HTML 跳脫的原始資料）
-    // 管理員可匯出全部；審核者可匯出負責的項目；其他人只能匯出自己的預約
+    // 是否已有 tad_base 模組（提供產生 xlsx 所需的 PhpSpreadsheet）
+    public static function has_tad_base()
+    {
+        return is_file(XOOPS_ROOT_PATH . self::AUTOLOAD);
+    }
+
+    // 取得日期範圍內所有人的預約（未經 HTML 跳脫的原始資料），僅供管理員使用，權限由 excel.php 檢查
     public static function get_rows($start_date, $end_date, $item_id = 0)
     {
         global $xoopsDB;
@@ -40,17 +46,6 @@ class Tad_booking_export
         $and = '';
         if (!empty($item_id)) {
             $and .= " AND a.`item_id` = '" . (int) $item_id . "'";
-        }
-
-        if (empty($_SESSION['tad_booking_adm'])) {
-            $uid   = (int) ($_SESSION['now_user']['uid'] ?? 0);
-            $scope = $uid ? "b.`uid` = '{$uid}'" : '0';
-
-            $approve_items = array_map('intval', Tools::can_approve());
-            if ($approve_items) {
-                $scope .= ' OR a.`item_id` IN(' . implode(',', $approve_items) . ')';
-            }
-            $and .= " AND ({$scope})";
         }
 
         $sql = "SELECT a.`item_id`, a.`booking_date`, a.`waiting`, a.`status`, b.`uid`, b.`content`, b.`info`, c.`title` AS `item_title`, d.`title` AS `section_title`

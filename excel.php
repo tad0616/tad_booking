@@ -6,8 +6,8 @@ use XoopsModules\Tad_booking\Tools;
 /*-----------引入檔案區--------------*/
 require_once __DIR__ . '/header.php';
 
-// 可預約者、審核者及管理員才能匯出，實際可匯出的資料範圍由 Tad_booking_export::get_rows() 限制
-if (empty($_SESSION['tad_booking_adm']) && !Tools::can_booking() && !Tools::can_approve()) {
+// 只有管理員可以匯出
+if (empty($_SESSION['tad_booking_adm'])) {
     redirect_header('index.php', 3, _MD_TADBOOKING_EXPORT_NO_PERMISSION);
 }
 
@@ -16,7 +16,7 @@ $item_id    = Request::getInt('item_id');
 $start_date = Request::getString('start_date');
 $end_date   = Request::getString('end_date');
 
-$back = (!empty($_SESSION['tad_booking_adm']) || Tools::can_booking()) ? 'list.php' : 'approval.php';
+$back = 'list.php';
 if (!Tools::valid_date($start_date) || !Tools::valid_date($end_date)) {
     redirect_header($back, 3, _MD_TADBOOKING_INVALID_DATE);
 }
@@ -26,11 +26,10 @@ if ($start_date > $end_date) {
 }
 
 // PhpSpreadsheet 由 tad_base 模組提供
-$autoload = XOOPS_ROOT_PATH . '/modules/tad_base/vendor/autoload.php';
-if (!is_file($autoload)) {
-    redirect_header($back, 3, _MD_TADBOOKING_NEED_TAD_BASE);
+if (!Tad_booking_export::has_tad_base()) {
+    redirect_header($back, 5, _MD_TADBOOKING_NEED_TAD_BASE);
 }
-require_once $autoload;
+require_once XOOPS_ROOT_PATH . Tad_booking_export::AUTOLOAD;
 
 /*-----------產生檔案----------*/
 $rows = Tad_booking_export::get_rows($start_date, $end_date, $item_id);

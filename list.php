@@ -7,6 +7,7 @@ use XoopsModules\Tadtools\Utility;
 use XoopsModules\Tad_booking\Tad_booking;
 use XoopsModules\Tad_booking\Tad_booking_cate;
 use XoopsModules\Tad_booking\Tad_booking_data;
+use XoopsModules\Tad_booking\Tad_booking_export;
 use XoopsModules\Tad_booking\Tad_booking_item;
 use XoopsModules\Tad_booking\Tad_booking_section;
 use XoopsModules\Tad_booking\Tools;
@@ -94,6 +95,7 @@ switch ($op) {
         $xoopsTpl->assign('booking_data_arr', $booking_data_arr);
         $xoopsTpl->assign('start_date', $start_date);
         $xoopsTpl->assign('end_date', $end_date);
+        $xoopsTpl->assign('has_tad_base', Tad_booking_export::has_tad_base());
         My97DatePicker::render();
         $BootstrapTable = BootstrapTable::render();
         $SweetAlert     = new SweetAlert();
